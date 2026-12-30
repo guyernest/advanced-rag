@@ -28,5 +28,5 @@ concepts = ["c.rag-in-production"]
 
 [[pause_points]]
 segment = "s2"
-at_s = 251
+at_s = 250
 concepts = ["c.rag-flow"]

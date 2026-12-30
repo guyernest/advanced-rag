@@ -37,7 +37,7 @@ kind = "single_choice"
 segment = "s1"
 concepts = ["c.augmented-prompt"]
 difficulty = 2
-prompt = "Retrieval has found four documents that match the question. What does the augmentation step do with them?"
+prompt = "Retrieval has found four documents that match the question. What does the next step do with them?"
 options = [
     "It encodes them and stores them in the vector database",
     "It trains the language model again on their content",
@@ -90,7 +90,7 @@ concepts = ["c.document-indexing"]
 difficulty = 1
 prompt = "Why does indexing have to come before the first question?"
 options = [
-    "The LLM has to learn the documents by heart first",
+    "The LLM has to be trained on the documents first",
     "Retrieval needs encoded documents in the vector database",
     "The prompt has to be written again for each document",
     "Users need a list of the documents before they can ask",
@@ -115,6 +115,18 @@ accepted = [
     "augmented",
     "augment",
     "augmenting",
+    "augmentation part",
+    "the augmentation part",
+    "augmentation stage",
+    "the augmentation stage",
+    "augmentation phase",
+    "the augmentation phase",
+    "augmenting the prompt",
+    "augment the prompt",
+    "augmentation of the prompt",
+    "augmented prompt",
+    "it is augmentation",
+    "it's augmentation",
 ]
 explanation = "The flow is retrieval, augmentation, generation. Augmentation joins the matched documents to a predefined prompt."
 source = { start_s = 30, end_s = 70 }
@@ -127,10 +139,10 @@ concepts = ["c.modular-rag"]
 difficulty = 2
 prompt = "You are building a proof of concept and have not yet found the ideal vector database. What does the lesson advise?"
 options = [
-    "Start with an open source one and change it later if needed",
-    "Wait until you have compared every database on the market",
-    "Choose the one you will keep, since it cannot be changed later",
-    "Leave the vector database out until the system goes live",
+    "Start with an open source one, and select another when you scale up",
+    "Compare the main ones first, since moving later means a redesign",
+    "Start with the one that scales furthest, so that you need not move",
+    "Start with plain keyword search, and add a vector database later",
 ]
 answer = 0
 explanation = "The vector database should be completely modular. An open source one is enough to start with, and you can select a different one when you want to scale up."
@@ -162,14 +174,14 @@ concepts = ["c.modular-rag"]
 difficulty = 1
 prompt = "Which advice on the LLM that generates the replies matches the lesson?"
 options = [
-    "Take the model with the most users and keep it",
-    "Take all your models from the same provider",
-    "Take one that suits your needs, and replace it when useful",
-    "Take the largest model, whatever your budget is",
+    "Settle on one provider early, so that the prompts stay stable",
+    "Choose the most accurate model, and adapt the budget to it",
+    "Start with one provider's model, and swap it as your needs change",
+    "Use the same model for generation and for encoding the documents",
 ]
 answer = 2
-explanation = "LLMs are modular too. You can replace one provider's model with another's, and mix and match to suit your use case, budget and performance requirements."
-source = { start_s = 146, end_s = 173 }
+explanation = "LLMs are modular too. You can replace one provider's model with another's, and mix and match to suit your use case, budget and performance requirements. Encoding can use a different model."
+source = { start_s = 146, end_s = 185 }
 
 [[items]]
 id = "1.0.q11"

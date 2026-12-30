@@ -16,5 +16,5 @@ summary = "Once the documents are indexed, a basic RAG system retrieves the ones
 
 [[pause_points]]
 segment = "s1"
-at_s = 87
+at_s = 86
 concepts = ["c.augmented-prompt"]
