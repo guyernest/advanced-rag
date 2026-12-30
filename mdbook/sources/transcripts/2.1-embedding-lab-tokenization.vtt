@@ -1,0 +1,341 @@
+WEBVTT
+
+0
+00:00:02.049 --> 00:00:06.070
+To get a better understanding of the embedding concept that we just discussed.
+
+1
+00:00:06.079 --> 00:00:10.590
+Let's review the embedding model notebook in our repository.
+
+2
+00:00:10.909 --> 00:00:17.250
+We will check the OpenAI embedding model and then we will take two open source models.
+
+3
+00:00:17.329 --> 00:00:18.139
+For the first one,
+
+4
+00:00:18.149 --> 00:00:21.350
+we'll explore the difference between the input and the output embedding.
+
+5
+00:00:21.360 --> 00:00:24.129
+And then we will try to take some kind of an improved
+
+6
+00:00:24.139 --> 00:00:27.729
+encoder that can learn from the context that is very useful.
+
+7
+00:00:27.739 --> 00:00:29.899
+If we want to improve our retrieval part,
+
+8
+00:00:29.909 --> 00:00:33.580
+we'll use rich library to make the input easier to understand
+
+9
+00:00:33.700 --> 00:00:36.009
+and we'll ignore the warnings.
+
+10
+00:00:36.819 --> 00:00:40.650
+So let's start with the OpenAI embedding. We'll take a sentence
+
+11
+00:00:40.930 --> 00:00:45.250
+"I have no interest in politics" and we call the OpenAI encoder
+
+12
+00:00:45.500 --> 00:00:47.509
+and note that here, we don't have the model here.
+
+13
+00:00:47.520 --> 00:00:51.950
+We have a client, the client is calling the end point of the OpenAI.
+
+14
+00:00:52.130 --> 00:00:53.529
+And we'll get
+
+15
+00:00:53.990 --> 00:00:56.220
+a long list of numbers that this is the embedding
+
+16
+00:00:56.400 --> 00:00:58.290
+vector of our sentence.
+
+17
+00:00:58.860 --> 00:01:02.430
+Let's dive to the end and we can see that it's using one of the models,
+
+18
+00:01:02.439 --> 00:01:04.980
+the "text-embedding-3-small" that we chose. It
+
+19
+00:01:04.989 --> 00:01:07.139
+costs us some money of the input tokens.
+
+20
+00:01:07.449 --> 00:01:09.339
+And there was some latency here,
+
+21
+00:01:09.349 --> 00:01:12.510
+the small latency and the small cost is the price we need to pay.
+
+22
+00:01:12.760 --> 00:01:16.419
+But I hope that you understand that if we look again on our diagram,
+
+23
+00:01:16.680 --> 00:01:20.279
+we have the generation model, the
+
+24
+00:01:20.580 --> 00:01:25.089
+LLM that is generating the output. Once we have all the documents, this can use GPT-4
+
+25
+00:01:25.260 --> 00:01:25.889
+from OpenAI or Claude
+
+26
+00:01:26.040 --> 00:01:28.779
+from Anthropic or Gemini from Google.
+
+27
+00:01:28.790 --> 00:01:32.510
+But the embedding model doesn't have to be the same one that we have here.
+
+28
+00:01:32.589 --> 00:01:35.769
+There is no relationship between the two. This embedding model that we
+
+29
+00:01:36.010 --> 00:01:36.610
+are focusing now
+
+30
+00:01:36.830 --> 00:01:41.480
+is encoding the documents that we have and calculating
+
+31
+00:01:41.489 --> 00:01:44.769
+the match between the queries of the users and those documents.
+
+32
+00:01:45.059 --> 00:01:46.879
+And once we found this match,
+
+33
+00:01:46.889 --> 00:01:50.379
+we can take the documents and send them to the generation model.
+
+34
+00:01:50.389 --> 00:01:52.809
+So this model and that model don't have to be
+
+35
+00:01:53.059 --> 00:01:56.339
+from the same provider or similar in any way.
+
+36
+00:01:56.430 --> 00:02:01.019
+So this way we're gonna use some open source models here which are open.
+
+37
+00:02:01.029 --> 00:02:01.339
+Therefore,
+
+38
+00:02:01.349 --> 00:02:03.300
+we can see what they do and learn
+
+39
+00:02:03.309 --> 00:02:06.050
+from their structure and understand better the concept.
+
+40
+00:02:06.069 --> 00:02:08.889
+We will use an open source model from the Hugging-Face hub,
+
+41
+00:02:09.220 --> 00:02:13.080
+using the sentence transform library. We're going to load the model.
+
+42
+00:02:13.089 --> 00:02:16.669
+This model is one of the popular ones, one of the best ones. You can go to the hub
+
+43
+00:02:17.130 --> 00:02:21.820
+and check other models there and they will behave quite similarly.
+
+44
+00:02:21.830 --> 00:02:23.410
+Each one of them was trained on different
+
+45
+00:02:23.419 --> 00:02:26.289
+data sets and might meet different requirements.
+
+46
+00:02:26.300 --> 00:02:28.039
+But this one is a quite good one.
+
+47
+00:02:28.610 --> 00:02:32.130
+So the first step is to tokenizer, we have two sentences.
+
+48
+00:02:32.300 --> 00:02:36.100
+"I have no interest in politics" and "the bank's interest rate rises".
+
+49
+00:02:36.110 --> 00:02:37.880
+I chose those two because those are the ones
+
+50
+00:02:37.889 --> 00:02:40.330
+that we had in our visualization a while ago.
+
+51
+00:02:40.539 --> 00:02:44.750
+And we have the same word "interest" appearing in both of them.
+
+52
+00:02:44.789 --> 00:02:47.729
+But we know that semantic meaning of
+
+53
+00:02:47.740 --> 00:02:49.869
+each one of their sentences is completely different.
+
+54
+00:02:49.880 --> 00:02:51.169
+And we want to see if the embedding
+
+55
+00:02:51.520 --> 00:02:52.389
+will capture that.
+
+56
+00:02:53.070 --> 00:02:55.570
+We're going to tokenize the first sentence
+
+57
+00:02:56.449 --> 00:02:59.419
+and we can see that we have for "I have no
+
+58
+00:02:59.429 --> 00:03:04.940
+interest in politics", we have 101 1045 2031 and so on.
+
+59
+00:03:05.059 --> 00:03:06.960
+Remember this one, the 3047
+
+60
+00:03:07.279 --> 00:03:10.929
+this is the word "interest" that we have in the first sentence. How do I know that?
+
+61
+00:03:11.179 --> 00:03:13.360
+If I run it on the second sentence,
+
+62
+00:03:14.889 --> 00:03:16.449
+I can see that the first one,
+
+63
+00:03:16.460 --> 00:03:19.580
+the 101 is the similar although this is "I"
+
+64
+00:03:19.589 --> 00:03:21.979
+and this is "The", we're going to see in a second why.
+
+65
+00:03:21.990 --> 00:03:24.529
+What does it mean? And how did we get the same token?
+
+66
+00:03:24.639 --> 00:03:25.809
+The same for the last one.
+
+67
+00:03:25.960 --> 00:03:29.500
+But the only one that is similar between the two is the 3037.
+
+68
+00:03:29.630 --> 00:03:32.770
+Therefore, I can guess that this is the word "interest".
+
+69
+00:03:33.690 --> 00:03:35.509
+Now, we can reverse the process.
+
+70
+00:03:35.520 --> 00:03:39.899
+The input text is translated into tokens and then the output.
+
+71
+00:03:39.910 --> 00:03:41.210
+When we want to generate a text,
+
+72
+00:03:41.220 --> 00:03:44.720
+we will generate tokens and the tokens will be translated into words.
+
+73
+00:03:45.050 --> 00:03:49.630
+So this is the process that we are doing here. The second sentence is
+
+74
+00:03:50.059 --> 00:03:53.000
+"the bank's interest rate rises."
+
+75
+00:03:53.009 --> 00:03:57.940
+Now, we can understand that the first token and the last tokens are control tokens
+
+76
+00:03:58.089 --> 00:04:01.800
+beginning and end of the sentence, and the rest are the words.
+
+77
+00:04:01.830 --> 00:04:05.509
+We can see that most of the time the words are 1 to 1.
+
+78
+00:04:05.520 --> 00:04:08.929
+So the word "interest" is one token, the same for "rate" and "rises"
+
+79
+00:04:09.639 --> 00:04:11.029
+and "bank". But the possession
+
+80
+00:04:11.419 --> 00:04:11.460
+apostrophe
+
+81
+00:04:11.690 --> 00:04:12.080
+the "s"
+
+82
+00:04:12.440 --> 00:04:14.619
+are different tokens which makes sense because
+
+83
+00:04:14.630 --> 00:04:16.738
+they change the meaning of the words.
+
+84
+00:04:16.809 --> 00:04:19.519
+And this is what we want from the embedding to happen.

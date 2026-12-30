@@ -1,0 +1,173 @@
+WEBVTT
+
+0
+00:00:00.129 --> 00:00:04.449
+We talked a lot about the semantic search and the ability to extract semantic
+
+1
+00:00:04.460 --> 00:00:09.100
+meaning from documents and from queries, and find a match between the two.
+
+2
+00:00:09.529 --> 00:00:11.430
+But we also remember that in the past,
+
+3
+00:00:11.439 --> 00:00:15.590
+we used to have other types of search, where we search for keywords and terms.
+
+4
+00:00:16.059 --> 00:00:17.190
+And what we believe,
+
+5
+00:00:17.200 --> 00:00:19.309
+and this is the topic of the Hybrid search,
+
+6
+00:00:19.319 --> 00:00:22.110
+is that if we combine the two methods together,
+
+7
+00:00:22.120 --> 00:00:25.340
+we can increase the performance of our retrieval step.
+
+8
+00:00:26.340 --> 00:00:30.280
+Well, let's look at this diagram and see what do we mean by the Hybrid search.
+
+9
+00:00:30.620 --> 00:00:35.520
+So we have our document, the one that we saw before and we have a query.
+
+10
+00:00:35.630 --> 00:00:38.639
+and we can see that the word "cell" appears
+
+11
+00:00:38.650 --> 00:00:41.880
+both in the query and in the text multiple times.
+
+12
+00:00:42.169 --> 00:00:45.279
+And the same for the word "energy". So we have a good feeling,
+
+13
+00:00:45.290 --> 00:00:48.110
+that if we had the ability to search by these terms,
+
+14
+00:00:48.119 --> 00:00:51.349
+we increase the probability of retrieving those documents.
+
+15
+00:00:51.360 --> 00:00:53.310
+We're going to create two indexes.
+
+16
+00:00:53.319 --> 00:00:58.310
+And one is the sparse index. The one that we used before when we take the document,
+
+17
+00:00:58.319 --> 00:01:01.630
+send it to an embedding encoder and take those
+
+18
+00:01:01.639 --> 00:01:04.540
+vectors and put them in the vector database.
+
+19
+00:01:04.760 --> 00:01:07.550
+But at the same time, we take the text and we'll send
+
+20
+00:01:07.739 --> 00:01:10.080
+it to a sparse encoder.
+
+21
+00:01:10.089 --> 00:01:13.720
+The reason why we call it sparse is because the dense encoder
+
+22
+00:01:13.730 --> 00:01:18.839
+creates a vector with hundreds and sometimes even thousands of numbers.
+
+23
+00:01:18.849 --> 00:01:22.940
+While the sparse encoder only outputs a few dozens and
+
+24
+00:01:22.949 --> 00:01:26.610
+even fewer tokens for each one of the documents.
+
+25
+00:01:26.769 --> 00:01:29.830
+So here we see that the encoding that we have for each
+
+26
+00:01:29.839 --> 00:01:33.239
+token, in which document, and what is the score of this document.
+
+27
+00:01:33.550 --> 00:01:36.800
+This score is a calculation of the frequency of this
+
+28
+00:01:36.809 --> 00:01:40.589
+term compared to the other terms of this document.
+
+29
+00:01:40.750 --> 00:01:46.110
+And what we want to do is to find the set of the most significant representation
+
+30
+00:01:46.269 --> 00:01:49.650
+of this document, by those specific terms.
+
+31
+00:01:50.489 --> 00:01:56.419
+Then once we have the query of the user, we will send it to the two indexes
+
+32
+00:01:56.800 --> 00:01:59.639
+and each one of them will retrieve a set of documents.
+
+33
+00:01:59.650 --> 00:02:04.690
+And then we sent those two set of documents to a merge step in the augmentation
+
+34
+00:02:05.580 --> 00:02:06.510
+(I'm hiding it)
+
+35
+00:02:06.849 --> 00:02:10.029
+the augmentation step before we're going to send the
+
+36
+00:02:10.038 --> 00:02:14.300
+top documents from both methods to the generation model.
+
+37
+00:02:14.320 --> 00:02:18.720
+So now let's go and see how we're going to build this index.
+
+38
+00:02:18.729 --> 00:02:19.589
+We will use the
+
+39
+00:02:19.600 --> 00:02:22.880
+BM25 method which is a relatively new
+
+40
+00:02:22.889 --> 00:02:26.279
+way of calculating the significant terms of a document.
+
+41
+00:02:26.470 --> 00:02:32.929
+And we'll see two ways of merging one using weighted score and one using a reranking
+
+42
+00:02:33.210 --> 00:02:33.559
+model.

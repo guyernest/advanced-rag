@@ -1,0 +1,22 @@
+id = "2.4-embedding-lab-context-embedding"
+title = "Embedding for RAG hands-on lab - part 4 - Context Embedding"
+notes = "src/2.4-embedding-lab-context-embedding.md"
+transcript = "transcripts/2.4-embedding-lab-context-embedding.vtt"
+
+[video]
+youtube = "z2FazSMRtWI"
+duration_s = 379
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 186
+summary = ""
+
+[[segments]]
+id = "s2"
+title = "Part 2"
+start_s = 186
+end_s = 379
+summary = ""

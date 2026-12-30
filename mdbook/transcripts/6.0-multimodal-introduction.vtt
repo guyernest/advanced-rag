@@ -1,0 +1,249 @@
+WEBVTT
+
+0
+00:00:00.009 --> 00:00:03.829
+Not always, we have simple text as our documents in our knowledge base.
+
+1
+00:00:03.839 --> 00:00:07.510
+Often we have images and other complex media.
+
+2
+00:00:07.670 --> 00:00:08.289
+And in this lesson,
+
+3
+00:00:08.310 --> 00:00:12.989
+we're going to talk about the option to do retrieval on multimodal, mainly on images.
+
+4
+00:00:13.000 --> 00:00:15.189
+And we're going to also talk about quantization,
+
+5
+00:00:15.359 --> 00:00:20.389
+that would allow us to reduce the memory footprint of our embedding in our models.
+
+6
+00:00:21.899 --> 00:00:23.979
+Often when we have documents with images,
+
+7
+00:00:24.090 --> 00:00:29.129
+we might want to use the traditional way of using optical character recognition or
+
+8
+00:00:29.299 --> 00:00:29.860
+OCR,
+
+9
+00:00:30.260 --> 00:00:33.819
+where we extract the text from the images and
+
+10
+00:00:33.830 --> 00:00:36.419
+also around the process called the layout detection.
+
+11
+00:00:36.430 --> 00:00:39.990
+So when we are chunking the page, we will chunk it in a meaningful way.
+
+12
+00:00:40.340 --> 00:00:42.979
+This is a simple way many people used that, and then you
+
+13
+00:00:42.990 --> 00:00:46.400
+can go and use the regular flow that we saw before.
+
+14
+00:00:46.599 --> 00:00:50.479
+But in this lesson, we're going to talk about the more advanced and much better.
+
+15
+00:00:50.490 --> 00:00:53.029
+The performance is improved dramatically when we use
+
+16
+00:00:53.040 --> 00:00:55.840
+this method, to use an encoding model that is
+
+17
+00:00:56.384 --> 00:00:59.485
+for images and some advanced methods of vector
+
+18
+00:00:59.494 --> 00:01:03.764
+databases like supporting multi vectors and quantization.
+
+19
+00:01:03.775 --> 00:01:05.705
+But overall the flow is very similar,
+
+20
+00:01:05.714 --> 00:01:08.904
+we just replace the encoder with the image encoder
+
+21
+00:01:08.915 --> 00:01:11.794
+and configure the database with some advanced configuration.
+
+22
+00:01:12.095 --> 00:01:15.135
+The rest will be the same. The user will ask the query.
+
+23
+00:01:15.415 --> 00:01:19.084
+The query will be encoded, the retriever will go to the images
+
+24
+00:01:19.305 --> 00:01:21.525
+and the process will continue as before.
+
+25
+00:01:23.489 --> 00:01:27.230
+So before we jump to the example, let's talk about quantization.
+
+26
+00:01:27.239 --> 00:01:29.650
+The reason for quantization is to reduce the memory
+
+27
+00:01:29.660 --> 00:01:33.989
+footprint of our embedding vectors or our language models.
+
+28
+00:01:34.080 --> 00:01:39.029
+The process is quite simple that is we have values that might have higher precision
+
+29
+00:01:39.309 --> 00:01:45.080
+using maybe 32 bits or 4 bytes, or two bytes or 16 bits.
+
+30
+00:01:45.300 --> 00:01:49.559
+And we can reduce them by converting them to a lower precision.
+
+31
+00:01:49.580 --> 00:01:53.209
+This process is often not hurting the performance.
+
+32
+00:01:53.330 --> 00:01:58.279
+And if you think about it, even on the extreme binary quantization option,
+
+33
+00:01:58.290 --> 00:02:02.730
+when we have only one bit for each one of the value: zero,
+
+34
+00:02:02.739 --> 00:02:03.230
+and one,
+
+35
+00:02:03.500 --> 00:02:05.970
+the example that we saw before regarding the embedding
+
+36
+00:02:05.980 --> 00:02:08.559
+was based on the 20 questions game.
+
+37
+00:02:08.779 --> 00:02:12.759
+So we saw that we can represent a lot of meaning into
+
+38
+00:02:12.770 --> 00:02:16.490
+only 20 questions and the answers are either yes or no.
+
+39
+00:02:16.500 --> 00:02:21.149
+Therefore presenting semantic meaning of concept into a short vector of 20
+
+40
+00:02:21.279 --> 00:02:24.059
+in binary quantization can be very efficient.
+
+41
+00:02:24.160 --> 00:02:26.240
+But we will, in this example, we will use the
+
+42
+00:02:26.380 --> 00:02:28.479
+scalar quantization that we do
+
+43
+00:02:28.589 --> 00:02:32.050
+from the 32 or from the 16 bits to 8 (bits).
+
+44
+00:02:32.059 --> 00:02:35.789
+The overall improvement in this table is quite clear.
+
+45
+00:02:35.880 --> 00:02:38.339
+So if we are using a higher precision
+
+46
+00:02:38.550 --> 00:02:44.550
+the embedding vectors will be much bigger compared to when we apply quantization
+
+47
+00:02:44.740 --> 00:02:48.330
+Scalar or binary. It also applied to the language models.
+
+48
+00:02:48.589 --> 00:02:52.509
+We have a few language models that we downloaded into our local
+
+49
+00:02:52.520 --> 00:02:55.520
+machine and we may want to include them in our application.
+
+50
+00:02:55.529 --> 00:02:58.970
+Here, we are reducing the size for many, many gigabytes
+
+51
+00:02:59.169 --> 00:03:01.729
+to a few megabytes or gigabytes.
+
+52
+00:03:01.740 --> 00:03:04.770
+Therefore, we can even run them locally and even on a mobile device.
+
+53
+00:03:04.779 --> 00:03:08.789
+So the benefits are quite impressive. And this is why we're going to talk about it and
+
+54
+00:03:08.899 --> 00:03:10.570
+apply that in our application.
+
+55
+00:03:11.740 --> 00:03:13.960
+Just to be clear about the process,
+
+56
+00:03:13.970 --> 00:03:17.570
+So we are converting values from a very
+
+57
+00:03:17.580 --> 00:03:20.690
+wide distribution looking for the minimum and maximum.
+
+58
+00:03:20.699 --> 00:03:22.520
+So the minimum maximum might have outliers.
+
+59
+00:03:22.570 --> 00:03:26.130
+This is why we're going to cut it into the P 99 of min and max
+
+60
+00:03:26.410 --> 00:03:30.479
+and then we have a function to translate the values into our low precision.
+
+61
+00:03:30.490 --> 00:03:32.919
+Now let's go and see a real life example.

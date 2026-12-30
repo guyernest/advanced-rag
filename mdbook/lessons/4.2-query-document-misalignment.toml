@@ -1,0 +1,22 @@
+id = "4.2-query-document-misalignment"
+title = "The issue of query-document misalignment in RAG systems"
+notes = "src/4.2-query-document-misalignment.md"
+transcript = "transcripts/4.2-query-document-misalignment.vtt"
+
+[video]
+youtube = "JIcB8iU3qrI"
+duration_s = 288
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 144
+summary = ""
+
+[[segments]]
+id = "s2"
+title = "Part 2"
+start_s = 144
+end_s = 288
+summary = ""

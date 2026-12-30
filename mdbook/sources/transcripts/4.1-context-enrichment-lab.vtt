@@ -1,0 +1,321 @@
+WEBVTT
+
+0
+00:00:00.009 --> 00:00:02.890
+To better understand the contextual retriever concept,
+
+1
+00:00:02.900 --> 00:00:06.789
+we will review together the fourth contextual retriever notebook.
+
+2
+00:00:06.800 --> 00:00:09.250
+We will load the complex data set and
+
+3
+00:00:09.579 --> 00:00:13.789
+split the document into chunks exactly like what we did in the previous notebook.
+
+4
+00:00:13.800 --> 00:00:17.870
+And then we will generate the context sentence and append it to the chunks.
+
+5
+00:00:18.709 --> 00:00:22.170
+We will use the same visual improvements that we did before
+
+6
+00:00:22.180 --> 00:00:25.530
+and we'll suppress the warnings to keep the notebook clean.
+
+7
+00:00:26.280 --> 00:00:31.659
+Let's load the data set. This is the same data set that we loaded before
+
+8
+00:00:31.819 --> 00:00:34.150
+from the archive with AI papers.
+
+9
+00:00:34.669 --> 00:00:39.959
+And we will split the documents into chunks using the OpenAI encoder.
+
+10
+00:00:40.029 --> 00:00:43.020
+This is exactly what we did in the previous notebook.
+
+11
+00:00:43.310 --> 00:00:48.380
+It will take a couple of seconds and now we have the first document chunks.
+
+12
+00:00:48.740 --> 00:00:51.220
+Let's see the text of the first chunk.
+
+13
+00:00:52.520 --> 00:00:56.319
+And now we want to generate the context sentence
+
+14
+00:00:56.330 --> 00:00:59.419
+for each one of the chunks from this document.
+
+15
+00:01:00.009 --> 00:01:03.990
+We will use Anthropic here. There are a few reasons for that.
+
+16
+00:01:04.000 --> 00:01:05.769
+That's because you can use a different
+
+17
+00:01:05.870 --> 00:01:10.660
+LLM, you can mix and match the LLMs based on the use case, the cost, the latency,
+
+18
+00:01:10.669 --> 00:01:13.150
+whatever are the requirements for each one of the steps.
+
+19
+00:01:13.160 --> 00:01:15.860
+Please remember that the enrichment that we do for the
+
+20
+00:01:15.870 --> 00:01:19.010
+chunks here based on the context is a pre-process.
+
+21
+00:01:19.019 --> 00:01:23.059
+It's running on the documents before we load them into the index
+
+22
+00:01:23.260 --> 00:01:27.510
+and they have no impact on the latency for the retrieval part. So we can use
+
+23
+00:01:27.769 --> 00:01:31.309
+a model which is a bit slower as long as it is better.
+
+24
+00:01:31.480 --> 00:01:33.709
+So this is the prompt we're going to give Claude.
+
+25
+00:01:33.720 --> 00:01:39.580
+So we are generating the document part. Claude likes these XML tags.
+
+26
+00:01:39.589 --> 00:01:42.629
+So we know where the document starts and ends.
+
+27
+00:01:42.639 --> 00:01:45.370
+And the same regarding the chunk where it starts and ends.
+
+28
+00:01:45.629 --> 00:01:47.389
+And here we have the actual prompt.
+
+29
+00:01:47.400 --> 00:01:49.800
+"Please give a short succinct context to
+
+30
+00:01:49.809 --> 00:01:52.589
+situate this chunk within the overall document
+
+31
+00:01:52.940 --> 00:01:56.150
+for the purpose of improving such retrieval of the chunk.
+
+32
+00:01:56.690 --> 00:02:01.970
+And please answer only with a succinct context and nothing else."
+
+33
+00:02:02.370 --> 00:02:04.410
+And here we have the actual call:
+
+34
+00:02:04.569 --> 00:02:07.230
+We are calling as the user.
+
+35
+00:02:07.239 --> 00:02:11.669
+We are providing the document context and the chunk context.
+
+36
+00:02:12.190 --> 00:02:17.119
+And the next reason why we're going use Claude for that, Claude provides a prompt
+
+37
+00:02:17.289 --> 00:02:18.289
+caching option.
+
+38
+00:02:18.419 --> 00:02:19.490
+It's still in beta.
+
+39
+00:02:19.500 --> 00:02:26.300
+It is very powerful as it is giving you the option to load the document once
+
+40
+00:02:26.369 --> 00:02:29.270
+and generate the context for each one of the
+
+41
+00:02:29.279 --> 00:02:31.910
+chunks without sending the document again and again.
+
+42
+00:02:31.960 --> 00:02:35.050
+It will save us on time and on the cost.
+
+43
+00:02:35.410 --> 00:02:36.309
+And so the prompt
+
+44
+00:02:36.470 --> 00:02:42.509
+caching is a very powerful option for this specific contextual enrichment step.
+
+45
+00:02:42.710 --> 00:02:44.990
+So let's see that first chunk context.
+
+46
+00:02:47.729 --> 00:02:52.779
+Here is the output. So after we send the above text, this long
+
+47
+00:02:54.070 --> 00:02:55.339
+set of text
+
+48
+00:02:55.610 --> 00:02:59.300
+to the LLM, it gives us the "this chunk introduces Mixtral"
+
+49
+00:02:59.550 --> 00:03:04.320
+and so on. So it gives us a nice summary of this chunk,
+
+50
+00:03:04.330 --> 00:03:06.630
+in the context of the document.
+
+51
+00:03:06.910 --> 00:03:11.800
+we can do that for another chunk. We use the the sixth chunk here.
+
+52
+00:03:12.139 --> 00:03:17.479
+And when we print it, we see that "this chunk describes architecture details,
+
+53
+00:03:17.490 --> 00:03:19.979
+especially the sparse mixture of experts"
+
+54
+00:03:20.240 --> 00:03:20.889
+and so on.
+
+55
+00:03:20.899 --> 00:03:25.039
+So now we can apply this logic to all of our chunks
+
+56
+00:03:25.050 --> 00:03:29.600
+of this document. We're going to go over all the chunks.
+
+57
+00:03:29.610 --> 00:03:32.520
+We're going to create the chunk text by
+
+58
+00:03:32.679 --> 00:03:35.220
+joining all the different parts of it.
+
+59
+00:03:35.380 --> 00:03:36.639
+And then we're going to call the
+
+60
+00:03:37.009 --> 00:03:38.100
+situate context (function) above.
+
+61
+00:03:38.539 --> 00:03:40.520
+And once we have this output,
+
+62
+00:03:40.529 --> 00:03:44.710
+we can append the chunk text and the contextualized
+
+63
+00:03:44.720 --> 00:03:48.199
+text together into the text part of our chunk.
+
+64
+00:03:49.110 --> 00:03:50.660
+Let's run it. It will
+
+65
+00:03:51.100 --> 00:03:53.330
+take a few minutes to run.
+
+66
+00:03:54.029 --> 00:03:57.889
+If you remember, we are basically calling a remote endpoint,
+
+67
+00:03:57.899 --> 00:04:03.369
+it is using the prompt caching, but still every call is sequential.
+
+68
+00:04:10.130 --> 00:04:11.679
+OK. So it took a
+
+69
+00:04:11.899 --> 00:04:13.309
+bit more than one minute.
+
+70
+00:04:13.630 --> 00:04:17.329
+This is for one document. If we have 2000 documents, it will take a bit longer.
+
+71
+00:04:17.619 --> 00:04:22.549
+But nevertheless, this is a pre-process, we can run it for a couple of hours.
+
+72
+00:04:22.559 --> 00:04:26.630
+As long as we know that our index now is richer using the context,
+
+73
+00:04:26.640 --> 00:04:29.269
+we know that we have a better retrieval performance.
+
+74
+00:04:30.829 --> 00:04:34.260
+So now we can see the output the chunks.
+
+75
+00:04:34.269 --> 00:04:39.000
+So this is the text and here for each one of the chunks we appended the context
+
+76
+00:04:39.619 --> 00:04:40.359
+here
+
+77
+00:04:40.730 --> 00:04:41.380
+and
+
+78
+00:04:41.540 --> 00:04:46.890
+here. So now we can take all the enriched chunks and load them into our
+
+79
+00:04:47.179 --> 00:04:50.309
+database using any type of encoder we like.

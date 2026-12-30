@@ -1,0 +1,181 @@
+WEBVTT
+
+0
+00:00:02.329 --> 00:00:06.309
+Now let's check the output of the embedding model
+
+1
+00:00:06.449 --> 00:00:07.909
+of the sentence level,
+
+2
+00:00:08.310 --> 00:00:12.989
+we will check the output encoding. So now we are giving it the first sentence.
+
+3
+00:00:13.000 --> 00:00:15.869
+And instead of getting eight tokens, we get only one.
+
+4
+00:00:15.880 --> 00:00:19.979
+This is the encoding of the sentence as a sequence of tokens.
+
+5
+00:00:20.600 --> 00:00:25.549
+If we ask the token embedding, we can still get each one of the tokens.
+
+6
+00:00:25.559 --> 00:00:28.870
+And we can see here that we have a tensor, the size eight. Again,
+
+7
+00:00:29.190 --> 00:00:30.219
+we can calculate the cosine
+
+8
+00:00:30.500 --> 00:00:35.240
+similarity between the embedding of the first sentence, the second sentence.
+
+9
+00:00:35.250 --> 00:00:39.080
+But now on the output level after the self attention,
+
+10
+00:00:39.090 --> 00:00:44.099
+the transformer did its work and we can visualize it in a similar way
+
+11
+00:00:44.349 --> 00:00:47.040
+to the way that we visualize the previous one.
+
+12
+00:00:47.069 --> 00:00:49.729
+Remember the difference between the previous heat map.
+
+13
+00:00:49.770 --> 00:00:53.130
+And this one is this is the output after the context.
+
+14
+00:00:53.139 --> 00:00:58.450
+While the previous one where we had one here was the input level before the context.
+
+15
+00:00:58.509 --> 00:01:01.009
+And not surprisingly, we can see that
+
+16
+00:01:01.290 --> 00:01:03.590
+the word "interest" in the first sentence
+
+17
+00:01:03.900 --> 00:01:08.489
+has a different semantic meaning of the word "interest" in the second sentence.
+
+18
+00:01:08.629 --> 00:01:11.699
+So this is a much lower score than the one that we saw
+
+19
+00:01:11.709 --> 00:01:14.589
+before which we expected because of the
+
+20
+00:01:14.599 --> 00:01:17.389
+different semantic meaning of the sentence.
+
+21
+00:01:18.800 --> 00:01:22.230
+So now we can calculate the sentence similarity.
+
+22
+00:01:22.239 --> 00:01:24.150
+So now we will ignore the tokens,
+
+23
+00:01:24.160 --> 00:01:28.529
+we will just check the single vector output for each one of the sentences.
+
+24
+00:01:28.620 --> 00:01:31.199
+So we encode each one of the sentences
+
+25
+00:01:32.870 --> 00:01:34.540
+and we calculate the
+
+26
+00:01:34.870 --> 00:01:37.000
+cosine distance between the two.
+
+27
+00:01:38.489 --> 00:01:41.029
+And we will print this kind of a nice table that will show
+
+28
+00:01:41.040 --> 00:01:45.449
+us what is the similarity between first sentence and the second sentence.
+
+29
+00:01:46.180 --> 00:01:47.910
+This is the the function.
+
+30
+00:01:47.919 --> 00:01:52.230
+Now let's check the 1st and 2nd sentence that we had before.
+
+31
+00:01:52.239 --> 00:01:55.160
+We can see that "I have no interest in politics" and "the bank's
+
+32
+00:01:55.169 --> 00:01:58.739
+interest rate rises", and the word "interest" appears in both of them.
+
+33
+00:01:58.750 --> 00:01:59.930
+But not surprisingly,
+
+34
+00:02:00.050 --> 00:02:00.699
+the cosine
+
+35
+00:02:00.959 --> 00:02:02.919
+similarity is very, very low
+
+36
+00:02:03.360 --> 00:02:07.160
+as we expect as the semantic of the sentences is different.
+
+37
+00:02:07.459 --> 00:02:10.800
+Now, if we just take another sentence,
+
+38
+00:02:10.809 --> 00:02:14.160
+"Chase", the name of the bank, "increased its lending fee."
+
+39
+00:02:14.419 --> 00:02:19.919
+So here we don't have the word "bank", we don't have the word "interest" and no "rate".
+
+40
+00:02:20.250 --> 00:02:23.809
+and we calculate the two sentences similarity,
+
+41
+00:02:23.820 --> 00:02:26.389
+although no words appear in both of them,
+
+42
+00:02:26.539 --> 00:02:28.759
+we still have a much better cosine
+
+43
+00:02:28.990 --> 00:02:30.550
+similarity between the sentences.
+
+44
+00:02:30.559 --> 00:02:35.800
+If you remember before, we had less than 0.1 now we have almost 0.5.

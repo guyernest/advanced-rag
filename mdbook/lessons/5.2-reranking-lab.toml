@@ -1,0 +1,15 @@
+id = "5.2-reranking-lab"
+title = "Reranking in RAG hands-on lab"
+notes = "src/5.2-reranking-lab.md"
+transcript = "transcripts/5.2-reranking-lab.vtt"
+
+[video]
+youtube = "NgzuDqBoa-Q"
+duration_s = 210
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 210
+summary = ""

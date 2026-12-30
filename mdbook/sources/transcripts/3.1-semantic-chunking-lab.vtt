@@ -1,0 +1,513 @@
+WEBVTT
+
+0
+00:00:00.740 --> 00:00:03.640
+To learn more about how semantic chunking works,
+
+1
+00:00:03.650 --> 00:00:07.980
+Let's go over our notebook, the third notebook, the semantic chunking,
+
+2
+00:00:08.439 --> 00:00:14.119
+we will load a complex data set, very similar to the one that we had in our example.
+
+3
+00:00:14.420 --> 00:00:18.559
+Then we're gonna apply the statistical chunker on some of the documents.
+
+4
+00:00:18.569 --> 00:00:22.139
+Then we're gonna add the metadata to the chunks which is best practice in the RAG
+
+5
+00:00:22.250 --> 00:00:22.989
+application.
+
+6
+00:00:23.500 --> 00:00:25.059
+Here are some visual improvements
+
+7
+00:00:25.069 --> 00:00:30.120
+So we can see the output a bit more easily and we will ignore warnings in our notebook.
+
+8
+00:00:30.750 --> 00:00:32.919
+So there is a data set that we are loading.
+
+9
+00:00:33.139 --> 00:00:38.909
+It's coming from the hugging face hub. It's archive documents,
+
+10
+00:00:39.150 --> 00:00:42.439
+many, many papers on AI, machine learning, LLM
+
+11
+00:00:42.900 --> 00:00:45.880
+which as you can see in the presentation
+
+12
+00:00:45.889 --> 00:00:49.090
+before they are quite complex and hard to index.
+
+13
+00:00:49.709 --> 00:00:52.930
+We will print the data set, we can see that we have a few columns.
+
+14
+00:00:53.040 --> 00:00:56.919
+Mostly we use the title and the content. The rest are less relevant.
+
+15
+00:00:56.930 --> 00:01:00.209
+These are the columns where we have the text for our encoding.
+
+16
+00:01:01.349 --> 00:01:04.000
+If we print out one of the documents,
+
+17
+00:01:04.010 --> 00:01:06.550
+this is exactly the document that we saw before the
+
+18
+00:01:06.690 --> 00:01:11.169
+Mamba paper, in the 1st 500 characters we can see the the title,
+
+19
+00:01:11.290 --> 00:01:14.089
+the author, the beginning of the abstract, and so on.
+
+20
+00:01:14.949 --> 00:01:18.889
+So let's now apply the statistical chunker on it.
+
+21
+00:01:18.900 --> 00:01:23.050
+The statistical chunker is based on encoding that we do for the sentences.
+
+22
+00:01:23.300 --> 00:01:26.239
+It calculates the encoding each one of the sentences.
+
+23
+00:01:26.250 --> 00:01:30.440
+And whenever it finds some kind of a difference between the sentences,
+
+24
+00:01:30.449 --> 00:01:31.349
+it will create a
+
+25
+00:01:31.519 --> 00:01:34.620
+breakpoint and start a new chunk.
+
+26
+00:01:34.629 --> 00:01:37.930
+So here we have an encoder, we will use the OpenAI encoder.
+
+27
+00:01:37.940 --> 00:01:42.220
+Remember that this part, the the chunking is done as a pre-process.
+
+28
+00:01:42.230 --> 00:01:45.660
+It's not going to add any latency to the retrieval part.
+
+29
+00:01:45.669 --> 00:01:48.000
+So we can here decide which kind of encoder we want
+
+30
+00:01:48.010 --> 00:01:51.220
+to use for that. The best for our use case. Here,
+
+31
+00:01:51.230 --> 00:01:53.370
+we're going to use this remote one but we
+
+32
+00:01:53.379 --> 00:01:56.589
+can use any other encoding that meets our requirements.
+
+33
+00:01:57.569 --> 00:01:59.809
+So when we are creating the semantic chunker,
+
+34
+00:02:00.040 --> 00:02:02.419
+we pass it a few parameters.
+
+35
+00:02:02.430 --> 00:02:07.379
+One of them is the encoder, the one that we just defined above, but also some limits.
+
+36
+00:02:07.389 --> 00:02:09.639
+What is the minimum number of tokens that we want in the chunk?
+
+37
+00:02:09.649 --> 00:02:11.600
+What is the maximum number (of tokens) that we want in a chunk?
+
+38
+00:02:11.610 --> 00:02:14.740
+Remember that we have a limit on the encoding part.
+
+39
+00:02:14.759 --> 00:02:14.880
+Here,
+
+40
+00:02:14.889 --> 00:02:16.889
+we're going to ask it to help us with some
+
+41
+00:02:16.899 --> 00:02:20.350
+nice plots and statistics to understand better how it works.
+
+42
+00:02:21.490 --> 00:02:26.990
+And let's run it on the document in index zero on our data set.
+
+43
+00:02:27.000 --> 00:02:31.210
+We are not going to have those plots and statistics when we go over all the data set.
+
+44
+00:02:31.220 --> 00:02:33.029
+But for the couple of examples that we're
+
+45
+00:02:33.039 --> 00:02:35.649
+going have here to get some better understanding,
+
+46
+00:02:35.660 --> 00:02:36.960
+we will have them.
+
+47
+00:02:37.119 --> 00:02:40.729
+So here is the plot. Let's jump to the statistics to understand what we see here.
+
+48
+00:02:40.940 --> 00:02:46.869
+So overall, this one document was split into 450 sub documents or sentences
+
+49
+00:02:47.279 --> 00:02:51.820
+out of those 400 sentences, it created 46 chunks.
+
+50
+00:02:52.050 --> 00:02:55.380
+About 40 of them were based on the threshold,
+
+51
+00:02:55.389 --> 00:02:59.539
+the semantic threshold. Five were based on the maximum size.
+
+52
+00:02:59.839 --> 00:03:01.690
+So if we start here,
+
+53
+00:03:01.699 --> 00:03:06.529
+we can see that the first sentences had higher score until we get to
+
+54
+00:03:06.539 --> 00:03:11.020
+a break point where the sentence is very different than the previous sentence.
+
+55
+00:03:11.029 --> 00:03:15.940
+So this is the threshold that whenever we go under it, we create a chunk,
+
+56
+00:03:15.949 --> 00:03:19.710
+there are also a few chunks that were not split based on
+
+57
+00:03:19.720 --> 00:03:22.520
+the threshold because we also have the limit of number of tokens
+
+58
+00:03:22.720 --> 00:03:25.860
+and those are those 490, 494 and so on.
+
+59
+00:03:25.889 --> 00:03:30.080
+Most of the chunks were based on the statistical threshold.
+
+60
+00:03:31.949 --> 00:03:35.020
+So if we print out those chunks,
+
+61
+00:03:35.029 --> 00:03:38.289
+we can see that we have some characters in the beginning,
+
+62
+00:03:38.300 --> 00:03:40.889
+but each one of those are the sentences,
+
+63
+00:03:41.250 --> 00:03:46.179
+and it decides if to break or not before the sentence.
+
+64
+00:03:46.190 --> 00:03:48.779
+So here, the breakpoint was here,
+
+65
+00:03:48.850 --> 00:03:52.100
+the difference between this sentence and that sentence
+
+66
+00:03:52.820 --> 00:03:57.929
+was below, the similarity score was 0.27, which is below the threshold.
+
+67
+00:03:57.940 --> 00:04:01.910
+And therefore, we decided to create a chunk, and continues here.
+
+68
+00:04:02.220 --> 00:04:07.479
+So just before we get to figure one, we decide to break, and so on.
+
+69
+00:04:07.580 --> 00:04:11.960
+So each one of those chunks is a set of sentences that are
+
+70
+00:04:11.970 --> 00:04:15.360
+similar semantically and the breakpoint are where
+
+71
+00:04:15.369 --> 00:04:18.839
+this similarity goes below the threshold.
+
+72
+00:04:18.850 --> 00:04:23.059
+So let's do it for another document. So the document in index one.
+
+73
+00:04:23.190 --> 00:04:29.799
+Quite the same, let's see the statistics before. So now we have 511 sentences,
+
+74
+00:04:30.369 --> 00:04:36.709
+55 chunks, you can see that here, only 41 of those 55 were based on threshold.
+
+75
+00:04:36.720 --> 00:04:39.309
+13 were based on the size.
+
+76
+00:04:39.799 --> 00:04:43.279
+We can guess that this document is a bit more coherent and sentences are
+
+77
+00:04:43.470 --> 00:04:44.950
+semantically more similar.
+
+78
+00:04:44.959 --> 00:04:48.910
+But still, we have enough breaking point to create our chunks.
+
+79
+00:04:49.959 --> 00:04:54.209
+So here the abstract point is a good place to start.
+
+80
+00:04:54.220 --> 00:04:57.200
+The introduction is a good place to break.
+
+81
+00:04:57.209 --> 00:04:59.910
+So it looks quite similar to what we might have if
+
+82
+00:04:59.920 --> 00:05:03.299
+we had the ability to find the headers in the documents.
+
+83
+00:05:03.609 --> 00:05:05.179
+But here, as you can see,
+
+84
+00:05:05.190 --> 00:05:07.299
+it's based on the actual semantic difference
+
+85
+00:05:07.309 --> 00:05:09.540
+between this sentence and that sentence.
+
+86
+00:05:12.000 --> 00:05:14.799
+So now let's go and build the actual chunks.
+
+87
+00:05:15.000 --> 00:05:16.869
+It's not enough that we have the breaking point
+
+88
+00:05:17.170 --> 00:05:21.369
+we want to add some context to the chunk. So what we do here
+
+89
+00:05:21.510 --> 00:05:23.630
+is we add the title
+
+90
+00:05:23.799 --> 00:05:28.739
+to each one of the chunks. So this is the text of the chunk, but we prepend
+
+91
+00:05:29.230 --> 00:05:31.899
+the title of the document. It's a simple way
+
+92
+00:05:32.029 --> 00:05:34.920
+to make sure that we have some context in the chunk.
+
+93
+00:05:34.929 --> 00:05:35.609
+Later on,
+
+94
+00:05:35.619 --> 00:05:40.489
+we're going see a method which is a bit better to add the context to the the chunks.
+
+95
+00:05:40.739 --> 00:05:44.470
+But this is a simplified way to do that. And I hope it makes sense.
+
+96
+00:05:47.000 --> 00:05:53.109
+The next part is to add not just the text but also some metadata to the chunk.
+
+97
+00:05:53.119 --> 00:05:55.510
+As I mentioned before. This is best practice. When you're building a RAG
+
+98
+00:05:55.720 --> 00:05:58.769
+system, you want to have some metadata that you can use to filter,
+
+99
+00:05:58.779 --> 00:06:00.869
+you can filter by the publishing year,
+
+100
+00:06:00.880 --> 00:06:05.459
+you can filter by categories, university, whatever
+
+101
+00:06:05.470 --> 00:06:08.260
+is a meaningful filter to the documents.
+
+102
+00:06:08.489 --> 00:06:11.619
+So here we're going to first add the title.
+
+103
+00:06:11.899 --> 00:06:16.660
+We also append it to the chunks, but we can also add it as a separate field
+
+104
+00:06:17.119 --> 00:06:21.170
+and we are adding pointers to the previous chunk and the next
+
+105
+00:06:21.179 --> 00:06:25.040
+chunk. This will give us, later on, after the retrieval,
+
+106
+00:06:25.049 --> 00:06:28.880
+the option in the augmentation part, before we send to the generation
+
+107
+00:06:28.890 --> 00:06:33.190
+part, to add chunks to the chunks that we retrieved.
+
+108
+00:06:33.200 --> 00:06:34.290
+So we can decide
+
+109
+00:06:34.410 --> 00:06:39.589
+to add what makes sense to the generation. If the chunk is too limited,
+
+110
+00:06:39.600 --> 00:06:42.799
+we can also bring the environment of chunks around it.
+
+111
+00:06:43.029 --> 00:06:45.559
+So this is the final output.
+
+112
+00:06:45.570 --> 00:06:50.079
+We have the ID, we have the title, of course, the content
+
+113
+00:06:50.230 --> 00:06:52.529
+with the appended title.
+
+114
+00:06:53.429 --> 00:06:56.440
+We remember this is the part that will be encoded.
+
+115
+00:06:56.450 --> 00:07:01.880
+So this is the vector that will be used for the semantic similarity, but also the links.
+
+116
+00:07:01.890 --> 00:07:04.170
+So this one has no link, because it's the first one.
+
+117
+00:07:04.220 --> 00:07:09.170
+But so we have the link to the second chunk and from the second chunk,
+
+118
+00:07:09.179 --> 00:07:11.940
+we have the link to the first chunk and so on.
+
+119
+00:07:11.950 --> 00:07:15.070
+So now we have the metadata and we can take this
+
+120
+00:07:15.079 --> 00:07:20.450
+metadata and the content and upload it into our vector database.
+
+121
+00:07:20.470 --> 00:07:22.839
+We're not going to do that here because
+
+122
+00:07:22.850 --> 00:07:25.320
+the focus of this notebook is on the chunking.
+
+123
+00:07:25.329 --> 00:07:27.440
+But I hope it gave you the understanding,
+
+124
+00:07:27.450 --> 00:07:33.279
+how can you apply the semantic chunking, how to enrich the context of the chunk,
+
+125
+00:07:33.290 --> 00:07:37.350
+the text of the chunk, and how to create a simple metadata that will allow you later
+
+126
+00:07:37.359 --> 00:07:40.070
+on, after retrieval, to get the parts of
+
+127
+00:07:40.079 --> 00:07:42.480
+the documents that make sense for the generation.

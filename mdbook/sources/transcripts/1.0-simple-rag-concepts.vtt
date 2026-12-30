@@ -1,0 +1,249 @@
+WEBVTT
+
+0
+00:00:00.610 --> 00:00:03.579
+Before diving into the advanced topic of retrieval-
+
+1
+00:00:03.859 --> 00:00:07.309
+augmented-generation application,
+
+2
+00:00:05.925 --> 00:00:07.940
+ Let's start with a basic RAG flow
+
+3
+00:00:07.965 --> 00:00:12.300
+and the basic RAG flow with the user asking a question.
+
+4
+00:00:12.409 --> 00:00:14.289
+The first step is the retrieval.
+
+5
+00:00:14.300 --> 00:00:15.449
+We take the query,
+
+6
+00:00:15.460 --> 00:00:20.969
+we try to find the most relevant documents from our document database.
+
+7
+00:00:21.120 --> 00:00:23.430
+Usually we are using a semantic search.
+
+8
+00:00:23.440 --> 00:00:26.049
+Therefore, we're going to use some kind of a vector database
+
+9
+00:00:26.180 --> 00:00:30.049
+that capture the encoded semantic content of each document.
+
+10
+00:00:30.280 --> 00:00:34.330
+Then we take the matched documents from the retrieval process
+
+11
+00:00:34.590 --> 00:00:37.240
+and send it to the second step
+
+12
+00:00:37.490 --> 00:00:41.650
+of the augmentation where we take a predefined prompt.
+
+13
+00:00:41.659 --> 00:00:44.599
+"Please use the following documents,
+
+14
+00:00:44.779 --> 00:00:48.169
+answer the question of the user don't come up with
+
+15
+00:00:48.180 --> 00:00:50.509
+information that is not in the document" and so on.
+
+16
+00:00:50.520 --> 00:00:51.040
+So we can
+
+17
+00:00:51.200 --> 00:00:53.819
+do some work on the prompt itself.
+
+18
+00:00:53.990 --> 00:00:56.319
+But the most important part is the content
+
+19
+00:00:56.330 --> 00:00:59.009
+that was received from the retrieval part.
+
+20
+00:00:59.080 --> 00:01:01.209
+And then we call the generation part.
+
+21
+00:01:01.490 --> 00:01:08.129
+the LLM model will take the prompt and the content, the retrieved documents
+
+22
+00:01:08.269 --> 00:01:10.069
+and will generate the reply.
+
+23
+00:01:10.239 --> 00:01:16.959
+So this is the RAG flow. There is a preliminary step where we index the documents.
+
+24
+00:01:16.970 --> 00:01:21.099
+So we get a set of documents, we encode it,
+
+25
+00:01:21.110 --> 00:01:25.230
+put it in the vector database and the retrieval can happen.
+
+26
+00:01:26.319 --> 00:01:29.879
+So this is the flow. Before we go to the example,
+
+27
+00:01:29.889 --> 00:01:33.809
+I want to take out of the discussion the exact vector database.
+
+28
+00:01:33.819 --> 00:01:37.459
+Remember it should be completely modular. We will use here
+
+29
+00:01:37.470 --> 00:01:40.989
+an open source version of a vector database.
+
+30
+00:01:41.000 --> 00:01:43.720
+It's a powerful one with a lot of features.
+
+31
+00:01:43.730 --> 00:01:47.660
+But overall, you can start with that for your learning.
+
+32
+00:01:47.669 --> 00:01:51.059
+You can start from that for your POC and growth and development
+
+33
+00:01:51.290 --> 00:01:57.069
+and then select a different one as you want to scale it up, add more documents,
+
+34
+00:01:57.169 --> 00:02:01.120
+improve the performance, reduce the cost and other concepts.
+
+35
+00:02:01.129 --> 00:02:04.730
+This comparison is taken from this website.
+
+36
+00:02:04.879 --> 00:02:07.459
+You can go to the website itself.
+
+37
+00:02:07.680 --> 00:02:12.190
+You can see there are quite a lot of databases in this comparison, many,
+
+38
+00:02:12.199 --> 00:02:18.869
+many columns and criteria, you can filter, you can sort and decide what works
+
+39
+00:02:18.970 --> 00:02:21.210
+best for you. I didn't use all of them, of course.
+
+40
+00:02:21.300 --> 00:02:23.520
+But if you are used, as I said,
+
+41
+00:02:23.529 --> 00:02:26.949
+they are quite modular so we can change them as
+
+42
+00:02:26.960 --> 00:02:30.229
+we need. the same goes for the generation part,
+
+43
+00:02:30.240 --> 00:02:32.169
+The large language models
+
+44
+00:02:32.330 --> 00:02:34.169
+can be also modular.
+
+45
+00:02:34.250 --> 00:02:36.110
+So you can choose one from OpenAI,
+
+46
+00:02:36.119 --> 00:02:39.800
+you can replace later with Anthropic, and then maybe Gemini
+
+47
+00:02:39.960 --> 00:02:42.690
+from Google, open source and so on.
+
+48
+00:02:42.699 --> 00:02:46.529
+So you can really mix and match as needed to optimize
+
+49
+00:02:46.649 --> 00:02:50.630
+your use case, your requirements, your budget,
+
+50
+00:02:50.679 --> 00:02:53.020
+your performance requirement and so on.
+
+51
+00:02:53.220 --> 00:02:55.610
+You will see that we, in the advanced concept,
+
+52
+00:02:55.619 --> 00:03:00.179
+we have more than one large language model, more than just a generation.
+
+53
+00:03:00.190 --> 00:03:01.630
+We would use a different
+
+54
+00:03:01.899 --> 00:03:03.830
+LMM for the encoding, we would use different
+
+55
+00:03:04.110 --> 00:03:06.250
+LLM for the semantic chunking and so on.
+
+56
+00:03:06.389 --> 00:03:08.720
+And so at the end of the day, your RAG
+
+57
+00:03:08.830 --> 00:03:10.570
+system will have multiple LLMS,
+
+58
+00:03:10.580 --> 00:03:14.229
+each one of them will be different and modular as needed.
+
+59
+00:03:15.500 --> 00:03:15.880
+OK?
+
+60
+00:03:15.889 --> 00:03:17.729
+I think enough with the introduction,
+
+61
+00:03:17.740 --> 00:03:21.839
+let's jump into the code and see our simple RAG application.

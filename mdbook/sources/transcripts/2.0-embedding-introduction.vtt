@@ -1,0 +1,501 @@
+WEBVTT
+
+1
+00:00:00.540 --> 00:00:03.059
+a core concept in large language models
+
+2
+00:00:03.069 --> 00:00:07.070
+and RAG systems is the way that we encode our input
+
+3
+00:00:07.079 --> 00:00:10.489
+if our input is text, we use text encoding
+
+4
+00:00:10.649 --> 00:00:12.350
+and we call it embedding
+
+5
+00:00:12.619 --> 00:00:14.460
+if you see this diagram
+
+6
+00:00:14.470 --> 00:00:20.440
+we are using the embedding in this stage where we encode all the documents
+
+7
+00:00:20.450 --> 00:00:26.110
+that we want to retrieve and then we encode the query of the users
+
+8
+00:00:26.379 --> 00:00:30.440
+and then we try to find the match between the queries and the
+
+9
+00:00:30.450 --> 00:00:35.299
+documents so we can retrieve the right documents and generate the right replies
+
+10
+00:00:36.159 --> 00:00:38.259
+to understand how encoding is working
+
+11
+00:00:38.270 --> 00:00:41.959
+we will use this nice visualization from the Financial Times
+
+12
+00:00:42.250 --> 00:00:46.900
+that explains the transformer, which is the core of Generative
+
+13
+00:00:47.110 --> 00:00:50.500
+AI, and it will explain us how it works
+
+14
+00:00:51.180 --> 00:00:53.939
+so when we get input like text
+
+15
+00:00:55.110 --> 00:00:56.970
+the machine doesn't read the text
+
+16
+00:00:56.979 --> 00:00:59.090
+it cannot read the characters and understand them
+
+17
+00:00:59.110 --> 00:01:03.450
+we have to turn them into numbers, so they can process it
+
+18
+00:01:03.729 --> 00:01:05.970
+the first step would be to take the
+
+19
+00:01:06.959 --> 00:01:07.900
+input
+
+20
+00:01:08.220 --> 00:01:12.080
+and parse it into words or tokens
+
+21
+00:01:12.410 --> 00:01:17.180
+for simplicity, each word is a token. but later on, we're going to see that
+
+22
+00:01:17.360 --> 00:01:20.059
+some words have multiple tokens in it and so on
+
+23
+00:01:22.319 --> 00:01:24.900
+we will use the unsupervised
+
+24
+00:01:25.069 --> 00:01:25.839
+method
+
+25
+00:01:25.989 --> 00:01:31.180
+of taking examples, many, many sentences, paragraphs and documents
+
+26
+00:01:31.519 --> 00:01:33.900
+and let the machine
+
+27
+00:01:34.080 --> 00:01:39.489
+try to find the context of each word when it can appear and when it can't appear
+
+28
+00:01:40.830 --> 00:01:44.680
+and it will create this kind of a list that a word
+
+29
+00:01:44.860 --> 00:01:48.769
+like "hours" will appear with the word "work" compared to the word
+
+30
+00:01:49.089 --> 00:01:49.139
+"Polka"
+
+31
+00:01:49.419 --> 00:01:52.889
+that usually doesn't come with the word "work"
+
+32
+00:01:52.900 --> 00:01:58.110
+then we take this information, these examples and we try to calculate
+
+33
+00:01:58.309 --> 00:02:01.809
+a vector of numbers that will represent each one of the words
+
+34
+00:02:02.370 --> 00:02:05.040
+it start randomly and then try to guess
+
+35
+00:02:05.190 --> 00:02:09.309
+the word. if it got it right, it will increase the weight
+
+36
+00:02:09.320 --> 00:02:10.720
+if it got it wrong
+
+37
+00:02:10.729 --> 00:02:14.710
+it will decrease the weight until it will come up with the
+
+38
+00:02:14.720 --> 00:02:21.029
+best vector representation of a specific word like the word "work" here
+
+39
+00:02:21.039 --> 00:02:22.830
+we will do it to many, many words
+
+40
+00:02:22.839 --> 00:02:28.649
+and we expect that words that have similar meanings like the word "sea" or "ocean"
+
+41
+00:02:28.789 --> 00:02:31.910
+will have a similar vectors. so most of the values
+
+42
+00:02:32.169 --> 00:02:34.320
+this vector are similar
+
+43
+00:02:34.490 --> 00:02:36.710
+but some of them are different because again
+
+44
+00:02:36.720 --> 00:02:39.330
+there is some difference between those words
+
+45
+00:02:39.520 --> 00:02:42.429
+the same "football" and "soccer". "I" and "we" and so on
+
+46
+00:02:42.460 --> 00:02:46.529
+if we take these long vectors and try
+
+47
+00:02:46.539 --> 00:02:50.119
+to compress them to reduce them into two dimensions
+
+48
+00:02:50.130 --> 00:02:55.419
+we can plot them in this way and find words that are close together
+
+49
+00:02:55.429 --> 00:03:00.130
+for example, we can see that the words "walk", "run" and "swim". these are
+
+50
+00:03:00.529 --> 00:03:05.339
+verbs of movement will be close together and then "train"
+
+51
+00:03:05.350 --> 00:03:07.460
+"bus", and "car" will be close together because
+
+52
+00:03:07.470 --> 00:03:10.309
+of their transportation meaning and so on
+
+53
+00:03:11.570 --> 00:03:12.270
+but
+
+54
+00:03:12.410 --> 00:03:16.910
+it's not enough to find a vector embedding for each word
+
+55
+00:03:16.929 --> 00:03:21.690
+sometimes we have words that have multiple meanings depends on the context
+
+56
+00:03:21.699 --> 00:03:22.789
+and this is why
+
+57
+00:03:23.259 --> 00:03:28.350
+we're going to continue the process and use the what we call self attention
+
+58
+00:03:28.630 --> 00:03:33.669
+so we're going to see how words around the word affect them
+
+59
+00:03:33.679 --> 00:03:35.750
+words before word after and so on
+
+60
+00:03:36.080 --> 00:03:42.779
+and then we can find out that the words like interest can have a specific meaning
+
+61
+00:03:42.960 --> 00:03:44.240
+in the context of
+
+62
+00:03:44.470 --> 00:03:48.990
+liking something like: "I have no interest in politics"
+
+63
+00:03:49.210 --> 00:03:51.580
+but it can also have meaning
+
+64
+00:03:51.779 --> 00:03:53.750
+that is related to
+
+65
+00:03:54.130 --> 00:03:56.610
+interest rate in the context of financial
+
+66
+00:03:56.919 --> 00:03:59.789
+institutions or banks. overall
+
+67
+00:03:59.800 --> 00:04:02.710
+we can have a sentence with the same word twice in
+
+68
+00:04:02.720 --> 00:04:07.220
+different meanings based on the context of the words around it
+
+69
+00:04:07.389 --> 00:04:12.830
+so if we summarize the process, we get input. the first step is tokenization
+
+70
+00:04:13.110 --> 00:04:17.730
+the second step is calculating embedding for each one of
+
+71
+00:04:17.738 --> 00:04:22.899
+the words based on its meaning, based on its position
+
+72
+00:04:23.279 --> 00:04:27.140
+and then based on its context, once we have this information
+
+73
+00:04:27.149 --> 00:04:29.679
+we can fit it as numbers into the models
+
+74
+00:04:29.839 --> 00:04:33.739
+and start finding similarities and do the
+
+75
+00:04:34.010 --> 00:04:35.779
+large language model generation
+
+76
+00:04:35.899 --> 00:04:41.500
+i want to show you another example that will give you some intuition regarding
+
+77
+00:04:41.820 --> 00:04:43.980
+those embedding and what do they mean
+
+78
+00:04:45.059 --> 00:04:46.049
+so for that
+
+79
+00:04:46.459 --> 00:04:52.609
+we'll go to this game of the 20 questions and we'll play the online version of it
+
+80
+00:04:52.929 --> 00:04:59.209
+we'll try to see if the game can guess our word, the word we will use is "sea"
+
+81
+00:04:59.350 --> 00:05:03.079
+and see if it can find it based on those questions. so
+
+82
+00:05:03.350 --> 00:05:05.470
+it's classified as a concept
+
+83
+00:05:05.690 --> 00:05:07.970
+do you hold it when you use it? no
+
+84
+00:05:08.100 --> 00:05:11.239
+do you use it at night? sometimes
+
+85
+00:05:11.600 --> 00:05:14.799
+does it usually have four corners? no
+
+86
+00:05:15.510 --> 00:05:17.140
+is it colorful?
+
+87
+00:05:21.010 --> 00:05:21.940
+depends
+
+88
+00:05:22.220 --> 00:05:24.339
+is it an appliance? no
+
+89
+00:05:25.269 --> 00:05:26.880
+does it have a handle? no
+
+90
+00:05:27.600 --> 00:05:29.769
+can you make money by selling it?
+
+91
+00:05:30.869 --> 00:05:31.529
+no
+
+92
+00:05:32.529 --> 00:05:34.220
+is it used for communication
+
+93
+00:05:34.459 --> 00:05:36.970
+no. is it larger than microwave?
+
+94
+00:05:37.100 --> 00:05:37.739
+yes
+
+95
+00:05:38.859 --> 00:05:41.760
+can it go in your mouth? no
+
+96
+00:05:42.010 --> 00:05:43.839
+can liquid pass through it
+
+97
+00:05:44.890 --> 00:05:47.399
+depends. can it be worn by person. no. does it move? yes
+
+98
+00:05:48.059 --> 00:05:49.559
+can it make a sound? yes. does it grow over time? no
+
+99
+00:05:50.000 --> 00:05:51.359
+does it stand on two legs? no. does it bring joy to people. yes
+
+100
+00:05:51.559 --> 00:05:52.220
+does it produce heat?
+
+101
+00:05:53.269 --> 00:05:53.299
+depends
+
+102
+00:05:55.399 --> 00:05:56.910
+it's guessing it is an "ocean"
+
+103
+00:05:57.920 --> 00:05:59.880
+so we got to
+
+104
+00:05:59.890 --> 00:06:04.820
+it's almost right because i thought about "sea" and i guessed it as an "ocean"
+
+105
+00:06:06.000 --> 00:06:08.959
+if we summarize what we saw
+
+106
+00:06:10.500 --> 00:06:13.779
+we can see that basically those questions
+
+107
+00:06:14.059 --> 00:06:19.399
+are the different dimensions of the vector. try to come up with the
+
+108
+00:06:19.579 --> 00:06:23.399
+questions that if we know the answer to
+
+109
+00:06:23.410 --> 00:06:28.100
+we can distinguish between words or guess what words are together
+
+110
+00:06:28.299 --> 00:06:30.459
+so these are the dimensions
+
+111
+00:06:30.619 --> 00:06:34.459
+and "yes", "no", "depends", and so on, are the values
+
+112
+00:06:34.730 --> 00:06:39.519
+note here that it's almost binary values. "yes" and "no"
+
+113
+00:06:39.549 --> 00:06:42.369
+of course, we can do the "depends" and, and so on
+
+114
+00:06:42.380 --> 00:06:44.130
+but we can ignore them most of the time
+
+115
+00:06:44.140 --> 00:06:46.380
+because we really don't know the answer for that
+
+116
+00:06:46.390 --> 00:06:49.920
+so overall this is a binary vector
+
+117
+00:06:50.040 --> 00:06:55.059
+we will talk later, how can we reduce the size of those vectors by
+
+118
+00:06:55.279 --> 00:06:59.750
+using lower values like scalar or binary
+
+119
+00:07:00.859 --> 00:07:05.459
+and then at the end of the process, the nearest neighbor was discovered. again
+
+120
+00:07:05.470 --> 00:07:07.619
+i thought about "sea", it was "ocean"
+
+121
+00:07:07.820 --> 00:07:13.959
+but it's very close. and the process found the nearest neighbor on this vector
+
+122
+00:07:13.970 --> 00:07:17.940
+so i hope that you get some better intuition understanding
+
+123
+00:07:18.140 --> 00:07:21.290
+how embedding works. how do we calculate it
+
+124
+00:07:21.570 --> 00:07:24.299
+and then we can dive deeper
+
+125
+00:07:24.309 --> 00:07:30.040
+in an example to show how can we use that to improve our RAG application

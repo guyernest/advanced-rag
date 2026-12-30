@@ -1,0 +1,15 @@
+id = "2.5-embedding-lab-summary"
+title = "Embedding for RAG hands-on lab - part 5 - Summary"
+notes = "src/2.5-embedding-lab-summary.md"
+transcript = "transcripts/2.5-embedding-lab-summary.vtt"
+
+[video]
+youtube = "GDrNdVqzUNE"
+duration_s = 34
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 34
+summary = ""

@@ -1,0 +1,180 @@
+id = "advanced-rag"
+title = "Mastering LLM with Advanced RAG"
+language = "en"
+units = [
+  ["u0", "Introduction"],
+  ["u1", "Simple RAG"],
+  ["u2", "Embedding"],
+  ["u3", "Chunking"],
+  ["u4", "Chunk enrichment and query alignment"],
+  ["u5", "Hybrid search and reranking"],
+  ["u6", "Multimodal RAG"],
+]
+
+[[lessons]]
+id = "0.0-introduction"
+title = "Mastering LLM  Advanced RAG Course Introduction"
+unit = "u0"
+youtube = "-lqr55x6oQY"
+duration_s = 367
+transcript = "transcripts/0.0-introduction.vtt"
+
+[[lessons]]
+id = "1.0-simple-rag-concepts"
+title = "Simple RAG System Concepts"
+unit = "u1"
+youtube = "EOgNh9mijAE"
+duration_s = 203
+transcript = "transcripts/1.0-simple-rag-concepts.vtt"
+
+[[lessons]]
+id = "1.1-simple-rag-lab"
+title = "Building a Simple RAG System Hands-on Lab"
+unit = "u1"
+youtube = "wRUiSUPqerU"
+duration_s = 507
+transcript = "transcripts/1.1-simple-rag-lab.vtt"
+
+[[lessons]]
+id = "1.2-recall-precision-tradeoff"
+title = "Issues with RAG - Recall Percision Tradeoff"
+unit = "u1"
+youtube = "WV268AN7dzE"
+duration_s = 290
+transcript = "transcripts/1.2-recall-precision-tradeoff.vtt"
+
+[[lessons]]
+id = "2.0-embedding-introduction"
+title = "Introduction to Text Embedding for RAG system"
+unit = "u2"
+youtube = "ilNstI5lp48"
+duration_s = 452
+transcript = "transcripts/2.0-embedding-introduction.vtt"
+
+[[lessons]]
+id = "2.1-embedding-lab-tokenization"
+title = "Embedding for RAG hands-on lab - part 1 - tokenization"
+unit = "u2"
+youtube = "K4PC1dsCf14"
+duration_s = 261
+transcript = "transcripts/2.1-embedding-lab-tokenization.vtt"
+
+[[lessons]]
+id = "2.2-embedding-lab-vocabulary"
+title = "Embedding for RAG hands-on lab - part 2 - vocabulary"
+unit = "u2"
+youtube = "AoDShfZSwNk"
+duration_s = 449
+transcript = "transcripts/2.2-embedding-lab-vocabulary.vtt"
+
+[[lessons]]
+id = "2.3-embedding-lab-sentence-embedding"
+title = "Embedding for RAG hands-on lab - part 3 - sentence embedding"
+unit = "u2"
+youtube = "Fd103OlWRbI"
+duration_s = 157
+transcript = "transcripts/2.3-embedding-lab-sentence-embedding.vtt"
+
+[[lessons]]
+id = "2.4-embedding-lab-context-embedding"
+title = "Embedding for RAG hands-on lab - part 4 - Context Embedding"
+unit = "u2"
+youtube = "z2FazSMRtWI"
+duration_s = 379
+transcript = "transcripts/2.4-embedding-lab-context-embedding.vtt"
+
+[[lessons]]
+id = "2.5-embedding-lab-summary"
+title = "Embedding for RAG hands-on lab - part 5 - Summary"
+unit = "u2"
+youtube = "GDrNdVqzUNE"
+duration_s = 34
+transcript = "transcripts/2.5-embedding-lab-summary.vtt"
+
+[[lessons]]
+id = "3.0-chunking-introduction"
+title = "Introduction to document chunking in RAG systems"
+unit = "u3"
+youtube = "UMi2W5I0n7A"
+duration_s = 251
+transcript = "transcripts/3.0-chunking-introduction.vtt"
+
+[[lessons]]
+id = "3.1-semantic-chunking-lab"
+title = "Semantic document chunking hands-on lab"
+unit = "u3"
+youtube = "zBzBlZfzMyU"
+duration_s = 463
+transcript = "transcripts/3.1-semantic-chunking-lab.vtt"
+
+[[lessons]]
+id = "4.0-chunking-strategies"
+title = "Document chunking strategies"
+unit = "u4"
+youtube = "wyoM9dBtZE8"
+duration_s = 252
+transcript = "transcripts/4.0-chunking-strategies.vtt"
+
+[[lessons]]
+id = "4.1-context-enrichment-lab"
+title = "Context enrichment of document chunks - hands-on lab"
+unit = "u4"
+youtube = "DfakCc7JhBw"
+duration_s = 291
+transcript = "transcripts/4.1-context-enrichment-lab.vtt"
+
+[[lessons]]
+id = "4.2-query-document-misalignment"
+title = "The issue of query-document misalignment in RAG systems"
+unit = "u4"
+youtube = "JIcB8iU3qrI"
+duration_s = 288
+transcript = "transcripts/4.2-query-document-misalignment.vtt"
+
+[[lessons]]
+id = "4.3-reverse-hyde-lab"
+title = "Reverse HyDE hands-on lab"
+unit = "u4"
+youtube = "Fz3ekOXFvP0"
+duration_s = 270
+transcript = "transcripts/4.3-reverse-hyde-lab.vtt"
+
+[[lessons]]
+id = "5.0-hybrid-search-introduction"
+title = "Introduction to Hybrid Search in RAG systems"
+unit = "u5"
+youtube = "UeYDMoYT7nI"
+duration_s = 155
+transcript = "transcripts/5.0-hybrid-search-introduction.vtt"
+
+[[lessons]]
+id = "5.1-hybrid-search-lab"
+title = "Hybrid Search hands-on lab"
+unit = "u5"
+youtube = "jMHh5u60DaI"
+duration_s = 436
+transcript = "transcripts/5.1-hybrid-search-lab.vtt"
+
+[[lessons]]
+id = "5.2-reranking-lab"
+title = "Reranking in RAG hands-on lab"
+unit = "u5"
+youtube = "NgzuDqBoa-Q"
+duration_s = 210
+transcript = "transcripts/5.2-reranking-lab.vtt"
+
+[[lessons]]
+id = "6.0-multimodal-introduction"
+title = "Introduction to multimodal RAG system"
+unit = "u6"
+youtube = "Sbx8tcGvpbo"
+duration_s = 214
+transcript = "transcripts/6.0-multimodal-introduction.vtt"
+
+[[lessons]]
+id = "6.1-multimodal-lab"
+title = "Multimodal RAG hands-on lab"
+unit = "u6"
+youtube = "jOs2j199r4Y"
+duration_s = 551
+transcript = "transcripts/6.1-multimodal-lab.vtt"

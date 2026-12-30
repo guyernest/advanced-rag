@@ -1,0 +1,505 @@
+WEBVTT
+
+0
+00:00:02.299 --> 00:00:08.289
+So let's try to see the vocabulary and what are the words that this model
+
+1
+00:00:08.390 --> 00:00:09.020
+was train on?
+
+2
+00:00:09.449 --> 00:00:12.630
+So we're going to ask for the first model and the tokenizer
+
+3
+00:00:12.640 --> 00:00:15.979
+to give us all the vocabulary that it has, all the items.
+
+4
+00:00:15.989 --> 00:00:17.040
+So we can see
+
+5
+00:00:17.239 --> 00:00:21.110
+that we have 30,522 tokens.
+
+6
+00:00:21.319 --> 00:00:26.379
+And if we randomly check 20 of those, we can see some words,
+
+7
+00:00:26.590 --> 00:00:31.149
+some numbers, some controls and some suffix and so on.
+
+8
+00:00:31.159 --> 00:00:34.040
+This is a small selection of the tokens that we have in the vocabulary.
+
+9
+00:00:34.049 --> 00:00:35.869
+Again, it's quite big with 30,000
+
+10
+00:00:36.119 --> 00:00:37.189
+tokens and more.
+
+11
+00:00:38.310 --> 00:00:43.049
+Let's focus on our "interest" here. We are sorting the items.
+
+12
+00:00:43.310 --> 00:00:45.830
+And we are looking for the word "interest",
+
+13
+00:00:45.840 --> 00:00:49.159
+finding its index and then printing out the words around it.
+
+14
+00:00:49.340 --> 00:00:55.919
+So the 3037 is "interest", but the 3036 is "security", 3035 is "queen" and so on.
+
+15
+00:00:55.930 --> 00:00:58.290
+So we can see the environments of this word.
+
+16
+00:00:58.360 --> 00:01:01.130
+There are many tokens here, but we can see more or less.
+
+17
+00:01:01.139 --> 00:01:03.000
+What kind of tokens do we have here.
+
+18
+00:01:03.009 --> 00:01:05.339
+Especially if we are focusing on the word "interest".
+
+19
+00:01:06.919 --> 00:01:10.620
+Now, let's move to the embedding transformer model.
+
+20
+00:01:10.629 --> 00:01:13.080
+After we saw the first step of the tokenization,
+
+21
+00:01:13.160 --> 00:01:16.680
+now we want to see what the model does with those tokens.
+
+22
+00:01:16.690 --> 00:01:20.449
+So we can check that the model has a few steps.
+
+23
+00:01:20.550 --> 00:01:24.500
+One of them is the transformer, the one that we're going to dive deeper in a second.
+
+24
+00:01:24.529 --> 00:01:29.050
+But also some other steps like polling and normalization
+
+25
+00:01:29.180 --> 00:01:33.580
+that are used a lot in deep learning. Each model will have different architecture.
+
+26
+00:01:33.599 --> 00:01:36.010
+This is what is selected for this model.
+
+27
+00:01:36.550 --> 00:01:40.529
+But I want to focus on the transformer. This is the interesting part.
+
+28
+00:01:40.540 --> 00:01:45.959
+I load the transformer by accessing the first model. And if we print it,
+
+29
+00:01:46.150 --> 00:01:50.069
+we can see that the first phase is the embeddings.
+
+30
+00:01:50.080 --> 00:01:52.610
+We're going now dive into the embedding part.
+
+31
+00:01:52.620 --> 00:01:53.449
+Later on,
+
+32
+00:01:53.459 --> 00:01:57.050
+we can see that the encoder will use the self attention to
+
+33
+00:01:57.059 --> 00:02:01.370
+translate the words or the tokens embedding into a sentence embedding.
+
+34
+00:02:04.970 --> 00:02:06.680
+OK. So let's focus on the embedding.
+
+35
+00:02:07.150 --> 00:02:10.479
+We can see that we have multiple parts in it.
+
+36
+00:02:10.639 --> 00:02:15.220
+One is the word embedding, which is taking the large vocabulary
+
+37
+00:02:15.229 --> 00:02:20.910
+the 30,522 and the size of each embedding is the 384.
+
+38
+00:02:20.919 --> 00:02:23.000
+This is the dimension of the vector that we going to
+
+39
+00:02:23.240 --> 00:02:26.860
+and embed each one of the words. Then we have the position embedding.
+
+40
+00:02:26.869 --> 00:02:29.330
+It is a word on the first in the sentence, or the
+
+41
+00:02:29.339 --> 00:02:33.419
+2nd and 3rd in the sentence, and so on, will have different meanings.
+
+42
+00:02:33.429 --> 00:02:36.130
+So this is the position encoding,
+
+43
+00:02:36.929 --> 00:02:40.509
+you can see that we can have up to 512 tokens.
+
+44
+00:02:40.520 --> 00:02:44.399
+So if we feed larger chunk, it will just ignore it.
+
+45
+00:02:44.710 --> 00:02:49.160
+Therefore, we want to have our chunks smaller and 512 tokens is quite a lot,
+
+46
+00:02:49.169 --> 00:02:50.789
+but it's still limited.
+
+47
+00:02:50.990 --> 00:02:53.410
+And we have a few types of tokens.
+
+48
+00:02:53.419 --> 00:02:55.690
+We're going to see them later on, the control, the suffix.
+
+49
+00:02:55.699 --> 00:02:58.970
+And the whole words. There are also some technical layers like the layer
+
+50
+00:02:59.100 --> 00:03:02.000
+normalization and drop out that this architecture
+
+51
+00:03:02.009 --> 00:03:04.669
+defined. If we check the embedding model,
+
+52
+00:03:04.899 --> 00:03:05.929
+the input tokens.
+
+53
+00:03:06.570 --> 00:03:07.880
+So what it means?
+
+54
+00:03:08.160 --> 00:03:11.309
+is that we take the first sentence, we tokenize it,
+
+55
+00:03:11.320 --> 00:03:13.720
+then we check the input id of each one of
+
+56
+00:03:13.729 --> 00:03:17.229
+those embeddings of the first sentence and the second sentence.
+
+57
+00:03:17.639 --> 00:03:20.559
+And we can see that we have this tensor.
+
+58
+00:03:20.740 --> 00:03:23.669
+And let's understand what does it mean those numbers
+
+59
+00:03:24.300 --> 00:03:27.199
+we have this kind of a table built from
+
+60
+00:03:27.600 --> 00:03:32.059
+reading the first element, the second element and the third element of the shape,
+
+61
+00:03:32.100 --> 00:03:36.460
+the embedding is that we have the text, the text has the batch size.
+
+62
+00:03:36.470 --> 00:03:39.570
+So we can have multiple sentences. Here, we have one sentence.
+
+63
+00:03:39.580 --> 00:03:40.960
+This is why the batch size is one.
+
+64
+00:03:41.320 --> 00:03:42.240
+number of tokens,
+
+65
+00:03:42.250 --> 00:03:48.199
+So the input of this "I have no interest in politics" is eight tokens as we saw before.
+
+66
+00:03:48.210 --> 00:03:49.679
+The second one is nine tokens.
+
+67
+00:03:49.789 --> 00:03:50.229
+And the embedding
+
+68
+00:03:50.470 --> 00:03:57.339
+dimension is 384. So each one of the tokens is encoded in a vector, the size of 384.
+
+69
+00:03:57.619 --> 00:03:59.300
+So this is our input
+
+70
+00:04:00.000 --> 00:04:03.580
+if you want to continue and compare those inputs.
+
+71
+00:04:03.699 --> 00:04:06.880
+This table shows the first sentence
+
+72
+00:04:07.300 --> 00:04:11.490
+"start", "I have no interest in politics". And the second one: "start"
+
+73
+00:04:11.699 --> 00:04:14.660
+"the bank's interest rate rises."
+
+74
+00:04:14.919 --> 00:04:17.899
+We consider the control token at the beginning and the
+
+75
+00:04:17.910 --> 00:04:20.769
+control token at the end are exactly the same.
+
+76
+00:04:20.940 --> 00:04:23.829
+And also the word "interest" in both inputs,
+
+77
+00:04:23.839 --> 00:04:28.390
+the word "interest" is encoded with exactly the same vector.
+
+78
+00:04:28.529 --> 00:04:30.910
+So far, we didn't apply any context.
+
+79
+00:04:30.920 --> 00:04:32.500
+We didn't use the transformer,
+
+80
+00:04:32.510 --> 00:04:37.619
+which we only did a look up to the word embedding of the tokens.
+
+81
+00:04:37.660 --> 00:04:39.179
+We don't have the context yet.
+
+82
+00:04:39.390 --> 00:04:41.910
+So remember this number, the one which is
+
+83
+00:04:42.519 --> 00:04:44.380
+the input token similarity,
+
+84
+00:04:44.709 --> 00:04:47.890
+we can see some other similarities, but they, they're quite small and this is
+
+85
+00:04:47.899 --> 00:04:50.369
+the one that we care about because it's the same word.
+
+86
+00:04:52.290 --> 00:04:55.470
+We can load the whole vocabulary
+
+87
+00:04:55.640 --> 00:05:02.429
+that we have a matrix of 30,522 the all the tokens and 384 each token vector.
+
+88
+00:05:03.570 --> 00:05:09.940
+And we're going to use a process called TSNE that does two dimension projection
+
+89
+00:05:10.149 --> 00:05:16.980
+of a very large dimension. So here we are projecting from the 384 into two.
+
+90
+00:05:16.989 --> 00:05:22.589
+So we can visualize it nicely. It will take a while based on the speed of your machine,
+
+91
+00:05:22.959 --> 00:05:25.380
+I will skip quickly to the end of it.
+
+92
+00:05:25.390 --> 00:05:28.519
+So it took me almost two minutes to calculate that.
+
+93
+00:05:28.549 --> 00:05:34.450
+But now I got the metrics of 30,522 but only two. This is the two dimension projection
+
+94
+00:05:34.760 --> 00:05:37.500
+and we can take this and
+
+95
+00:05:37.609 --> 00:05:39.540
+create some kind of a nice visualization.
+
+96
+00:05:39.679 --> 00:05:43.179
+First, we will color each one of the tokens differently.
+
+97
+00:05:43.190 --> 00:05:45.200
+The control tokens will be in red,
+
+98
+00:05:45.339 --> 00:05:46.209
+the suffix token,
+
+99
+00:05:46.220 --> 00:05:49.399
+the one that start with those pounds will be in blue
+
+100
+00:05:49.420 --> 00:05:52.029
+and the whole words will be in green.
+
+101
+00:05:52.040 --> 00:05:56.179
+This is the legend. And then let's create a visualization.
+
+102
+00:05:56.890 --> 00:06:01.230
+We are using Altair here, and we can zoom in and zoom out and see the different
+
+103
+00:06:01.450 --> 00:06:02.510
+tokens.
+
+104
+00:06:02.989 --> 00:06:07.260
+We can see that here on top, we have a bunch of red ones.
+
+105
+00:06:07.269 --> 00:06:10.290
+So all the control are quite similar to one another.
+
+106
+00:06:10.390 --> 00:06:11.989
+We don't care too much about them.
+
+107
+00:06:12.190 --> 00:06:15.220
+Let's see this area here, you can see here that we have
+
+108
+00:06:15.470 --> 00:06:18.549
+numbers, but those numbers are special.
+
+109
+00:06:18.559 --> 00:06:22.390
+those are four digit number and they represent years probably.
+
+110
+00:06:22.630 --> 00:06:26.429
+And so this is why they are quite similar to one another. They are together.
+
+111
+00:06:26.649 --> 00:06:30.549
+We have uh this strange token which is not a year,
+
+112
+00:06:30.559 --> 00:06:34.609
+it's Cromwell and it's close to uh 1612 and so on.
+
+113
+00:06:34.619 --> 00:06:38.480
+These are the years that Oliver Cromwell was active,
+
+114
+00:06:38.630 --> 00:06:43.130
+but this is why you probably found itself closer to those years,
+
+115
+00:06:44.269 --> 00:06:49.589
+you can zoom in on different areas and, and find some word similarity.
+
+116
+00:06:49.709 --> 00:06:54.149
+So here we have uh violin and harp and other
+
+117
+00:06:54.269 --> 00:06:58.239
+and cello and so on. So musical instrument are somewhat together
+
+118
+00:06:58.929 --> 00:07:04.059
+and the same will be to other clusters of words together. You are
+
+119
+00:07:04.209 --> 00:07:05.920
+welcome to explore,
+
+120
+00:07:05.929 --> 00:07:10.029
+choose an area and and see if you can understand why those words are together.
+
+121
+00:07:10.320 --> 00:07:13.350
+Most times it will be very easy to understand
+
+122
+00:07:13.359 --> 00:07:17.059
+because of their semantic which comes from the documents input.
+
+123
+00:07:18.529 --> 00:07:21.369
+OK. So now we we understand more or less what is the input?
+
+124
+00:07:21.380 --> 00:07:26.359
+It is, each word was translated to a vector and similar words are
+
+125
+00:07:26.589 --> 00:07:27.709
+close together.

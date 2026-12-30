@@ -1,0 +1,15 @@
+id = "2.1-embedding-lab-tokenization"
+title = "Embedding for RAG hands-on lab - part 1 - tokenization"
+notes = "src/2.1-embedding-lab-tokenization.md"
+transcript = "transcripts/2.1-embedding-lab-tokenization.vtt"
+
+[video]
+youtube = "K4PC1dsCf14"
+duration_s = 261
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 261
+summary = ""

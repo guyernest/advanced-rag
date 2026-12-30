@@ -1,0 +1,37 @@
+WEBVTT
+
+0
+00:00:02.019 --> 00:00:04.159
+So to quickly summarize what did we do,
+
+1
+00:00:05.400 --> 00:00:09.520
+we focused on the embedding part, the embedding model,
+
+2
+00:00:09.659 --> 00:00:11.409
+we saw the OpenAI one.
+
+3
+00:00:11.439 --> 00:00:16.729
+We saw the simple open source one, where we dive deeper into how it works, and
+
+4
+00:00:16.739 --> 00:00:19.819
+we saw the difference the model can do on the sentence level.
+
+5
+00:00:19.829 --> 00:00:22.370
+And we also use an improved model that can
+
+6
+00:00:22.379 --> 00:00:25.120
+learn from the context of some of the documents,
+
+7
+00:00:25.190 --> 00:00:29.299
+improving the ability of the retrieval part to find
+
+8
+00:00:29.500 --> 00:00:33.340
+the match documents to the queries of the users.

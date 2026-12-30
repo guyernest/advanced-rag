@@ -1,0 +1,325 @@
+WEBVTT
+
+0
+00:00:00.150 --> 00:00:03.890
+To better understand why do we have problems in our retrieval,
+
+1
+00:00:03.900 --> 00:00:07.840
+We need to dive deeper into the query-document alignment issue.
+
+2
+00:00:08.770 --> 00:00:12.640
+So this is the "happy path" of the query-document alignment.
+
+3
+00:00:13.100 --> 00:00:15.680
+The user is asking a question,
+
+4
+00:00:15.689 --> 00:00:21.110
+the document that we indexed has this frequently-asked-questions format.
+
+5
+00:00:21.120 --> 00:00:25.110
+So we have the question and the answer. So "how many vacation days can
+
+6
+00:00:25.239 --> 00:00:25.250
+I
+
+7
+00:00:25.350 --> 00:00:30.260
+take each year?", which is quite similar to "how many vacation days do I have?"
+
+8
+00:00:30.610 --> 00:00:36.669
+And we have the answer. When we index those documents, we index by the question,
+
+9
+00:00:36.680 --> 00:00:41.240
+then we land in the cluster of the vector index.
+
+10
+00:00:41.250 --> 00:00:44.990
+It's a good time to remember that the vector databases
+
+11
+00:00:45.000 --> 00:00:48.330
+usually use some kind of a approximation for the index.
+
+12
+00:00:48.400 --> 00:00:50.520
+Remember that we don't go over each one
+
+13
+00:00:50.529 --> 00:00:52.950
+of the documents and we compare their similarity.
+
+14
+00:00:52.959 --> 00:00:57.215
+Nevertheless, the embedding is a statistical model. It's not accurate.
+
+15
+00:00:57.224 --> 00:01:01.064
+It is always approximation. So the document will end in one of the clusters.
+
+16
+00:01:01.075 --> 00:01:05.885
+And when the user is asking a question, the question will be encoded,
+
+17
+00:01:05.894 --> 00:01:08.574
+embedding will lead to the same cluster of the document.
+
+18
+00:01:08.584 --> 00:01:11.095
+So this is the "happy path". This is what we have in mind
+
+19
+00:01:11.224 --> 00:01:14.495
+when we are using a semantic search using a vector database.
+
+20
+00:01:14.894 --> 00:01:18.805
+But in real life, it's not so easy. Usually we have
+
+21
+00:01:19.239 --> 00:01:23.599
+documents which don't have this kind of a question-answer format.
+
+22
+00:01:23.739 --> 00:01:26.419
+This is a Wikipedia page on one
+
+23
+00:01:26.430 --> 00:01:29.580
+of the topics, and when we are encoding the document
+
+24
+00:01:29.730 --> 00:01:33.260
+either as chunks or with context and everything,
+
+25
+00:01:33.349 --> 00:01:36.459
+we might land in one cluster that can be
+
+26
+00:01:36.470 --> 00:01:39.699
+much different than the one of the query itself.
+
+27
+00:01:39.709 --> 00:01:41.610
+It's a different format, different length,
+
+28
+00:01:41.949 --> 00:01:45.690
+different terms, the probability of landing in different cluster,
+
+29
+00:01:45.699 --> 00:01:49.529
+and therefore, we are not going to retrieve the right document, is much higher.
+
+30
+00:01:49.809 --> 00:01:51.050
+So what do we do?
+
+31
+00:01:52.220 --> 00:01:55.519
+We have a few options, few solutions.
+
+32
+00:01:55.529 --> 00:01:59.599
+Some of them are in query time, we take take the query of the user
+
+33
+00:01:59.750 --> 00:02:01.930
+and we modify it. We can enrich it,
+
+34
+00:02:02.319 --> 00:02:03.819
+or we can expand it.
+
+35
+00:02:03.830 --> 00:02:06.680
+So "give me a few questions that are similar
+
+36
+00:02:06.690 --> 00:02:10.690
+to this question" or can generate an hypothetical document.
+
+37
+00:02:10.699 --> 00:02:13.399
+We're going to talk a bit more about this Hyde technique.
+
+38
+00:02:13.410 --> 00:02:16.559
+The query time improvement are good because
+
+39
+00:02:16.570 --> 00:02:19.240
+they will handle different types of query
+
+40
+00:02:19.250 --> 00:02:24.839
+that the users might send to us, without much information in advance.
+
+41
+00:02:24.990 --> 00:02:28.059
+But they add latency to the process.
+
+42
+00:02:28.210 --> 00:02:33.000
+So when we get the query, we need to send the query to some
+
+43
+00:02:33.630 --> 00:02:33.979
+(LLM) model
+
+44
+00:02:34.309 --> 00:02:37.210
+and generate those improvements.
+
+45
+00:02:37.410 --> 00:02:43.529
+And then we take the output of the first LLM, and use that for the retriever itself.
+
+46
+00:02:43.539 --> 00:02:47.440
+And then the documents are sent to the generation model.
+
+47
+00:02:47.740 --> 00:02:52.250
+Overall, it will double the latency and the response time to the user,
+
+48
+00:02:52.259 --> 00:02:54.520
+which is something that we want to avoid.
+
+49
+00:02:54.529 --> 00:02:56.289
+The other type of solutions
+
+50
+00:02:56.770 --> 00:02:58.279
+is in index time.
+
+51
+00:02:58.289 --> 00:03:03.899
+So we are taking the document and before we send it into the index,
+
+52
+00:03:03.919 --> 00:03:05.770
+we will process it.
+
+53
+00:03:06.110 --> 00:03:09.839
+We already talked about the context enrichment.
+
+54
+00:03:09.850 --> 00:03:14.610
+So we take the document, we take the chunk, we send them together to an LLM
+
+55
+00:03:14.979 --> 00:03:18.539
+and we get a concise sentence to describe the
+
+56
+00:03:18.550 --> 00:03:21.949
+context of this chunk within the big document.
+
+57
+00:03:22.169 --> 00:03:28.149
+And we can concatenate the context sentence and the chunk text and use that as the encoding,
+
+58
+00:03:28.160 --> 00:03:29.529
+it can improve the retrieval.
+
+59
+00:03:30.199 --> 00:03:33.460
+The other option is called hypothetical question.
+
+60
+00:03:33.630 --> 00:03:35.860
+So before we dive into hypothetical question,
+
+61
+00:03:35.869 --> 00:03:39.899
+let's understand the hypothetical document method - Hyde.
+
+62
+00:03:40.539 --> 00:03:46.149
+The idea here is that when we have a query, before we send it to the index,
+
+63
+00:03:46.210 --> 00:03:52.360
+we will generate using an LLM, a document that can answer this question,
+
+64
+00:03:52.529 --> 00:03:55.759
+then we take this hypothetical document and we use that
+
+65
+00:03:55.770 --> 00:03:58.839
+as the encoding text, and this will improve the alignment.
+
+66
+00:03:58.850 --> 00:04:03.000
+So instead of a short question, we will have a longer document,
+
+67
+00:04:03.289 --> 00:04:07.240
+and the format will be quite similar to the original document and therefore,
+
+68
+00:04:07.250 --> 00:04:09.389
+we can find it in the index.
+
+69
+00:04:09.399 --> 00:04:12.229
+So this is the idea of the hypothetical document, the Hyde.
+
+70
+00:04:12.830 --> 00:04:16.470
+But if you remember this is query time, and it adds to the latency, and
+
+71
+00:04:16.480 --> 00:04:20.988
+we can do a reverse Hyde, which will do the same on the document.
+
+72
+00:04:21.000 --> 00:04:23.179
+So instead of generating documents for query,
+
+73
+00:04:23.190 --> 00:04:25.410
+we are generating queries from documents.
+
+74
+00:04:25.510 --> 00:04:26.549
+(In) the reverse Hyde,
+
+75
+00:04:26.989 --> 00:04:28.910
+we take the document and we ask the
+
+76
+00:04:29.179 --> 00:04:33.089
+LLM "please generate a set of questions that can be answered by this document."
+
+77
+00:04:33.100 --> 00:04:36.859
+Then we encode the document using these questions in the index.
+
+78
+00:04:36.869 --> 00:04:38.359
+And when the user asks a question,
+
+79
+00:04:38.369 --> 00:04:42.480
+we'll have the alignment of the index of the query and the document.
+
+80
+00:04:42.489 --> 00:04:47.730
+So now let's go and check the details of the reverse Hyde using a notebook.

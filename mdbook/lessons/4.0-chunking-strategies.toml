@@ -1,0 +1,15 @@
+id = "4.0-chunking-strategies"
+title = "Document chunking strategies"
+notes = "src/4.0-chunking-strategies.md"
+transcript = "transcripts/4.0-chunking-strategies.vtt"
+
+[video]
+youtube = "wyoM9dBtZE8"
+duration_s = 252
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 252
+summary = ""

@@ -1,0 +1,15 @@
+id = "3.0-chunking-introduction"
+title = "Introduction to document chunking in RAG systems"
+notes = "src/3.0-chunking-introduction.md"
+transcript = "transcripts/3.0-chunking-introduction.vtt"
+
+[video]
+youtube = "UMi2W5I0n7A"
+duration_s = 251
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 251
+summary = ""

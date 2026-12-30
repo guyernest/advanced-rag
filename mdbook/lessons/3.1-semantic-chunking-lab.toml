@@ -1,0 +1,29 @@
+id = "3.1-semantic-chunking-lab"
+title = "Semantic document chunking hands-on lab"
+notes = "src/3.1-semantic-chunking-lab.md"
+transcript = "transcripts/3.1-semantic-chunking-lab.vtt"
+
+[video]
+youtube = "zBzBlZfzMyU"
+duration_s = 463
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 157
+summary = ""
+
+[[segments]]
+id = "s2"
+title = "Part 2"
+start_s = 157
+end_s = 312
+summary = ""
+
+[[segments]]
+id = "s3"
+title = "Part 3"
+start_s = 312
+end_s = 463
+summary = ""

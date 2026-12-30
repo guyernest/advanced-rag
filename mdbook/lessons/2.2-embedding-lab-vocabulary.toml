@@ -1,0 +1,22 @@
+id = "2.2-embedding-lab-vocabulary"
+title = "Embedding for RAG hands-on lab - part 2 - vocabulary"
+notes = "src/2.2-embedding-lab-vocabulary.md"
+transcript = "transcripts/2.2-embedding-lab-vocabulary.vtt"
+
+[video]
+youtube = "AoDShfZSwNk"
+duration_s = 449
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 221
+summary = ""
+
+[[segments]]
+id = "s2"
+title = "Part 2"
+start_s = 221
+end_s = 449
+summary = ""

@@ -1,0 +1,15 @@
+id = "5.0-hybrid-search-introduction"
+title = "Introduction to Hybrid Search in RAG systems"
+notes = "src/5.0-hybrid-search-introduction.md"
+transcript = "transcripts/5.0-hybrid-search-introduction.vtt"
+
+[video]
+youtube = "UeYDMoYT7nI"
+duration_s = 155
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 155
+summary = ""

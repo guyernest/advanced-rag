@@ -1,0 +1,438 @@
+WEBVTT
+
+1
+00:00:00.009 --> 00:00:03.420
+Welcome to mastering large language models or LLM
+
+2
+00:00:04.280 --> 00:00:05.809
+with advanced RAG
+
+3
+00:00:06.690 --> 00:00:08.460
+Retrieval Augmented Generation.
+
+4
+00:00:09.079 --> 00:00:12.039
+My name is Guy Ernest, also known as the ML Guy
+
+5
+00:00:12.350 --> 00:00:14.020
+and I will be teaching this class
+
+6
+00:00:15.949 --> 00:00:16.780
+before we start.
+
+7
+00:00:16.790 --> 00:00:18.969
+You might remember from your childhood,
+
+8
+00:00:18.979 --> 00:00:24.120
+this movie where Mickey Mouse as the wizard apprentice tried
+
+9
+00:00:24.129 --> 00:00:26.850
+to summon the magic that will do his work.
+
+10
+00:00:27.260 --> 00:00:29.920
+But then he discovered that he cannot stop it.
+
+11
+00:00:29.930 --> 00:00:32.130
+And the brooms are stepping all over him.
+
+12
+00:00:32.830 --> 00:00:36.360
+This quote of never summon the power you can't control.
+
+13
+00:00:36.369 --> 00:00:38.700
+is from the book, the Nexus from Yuval
+
+14
+00:00:39.110 --> 00:00:39.400
+Harari
+
+15
+00:00:39.700 --> 00:00:45.729
+who tried to explain what is AI and how AI can integrate into our life.
+
+16
+00:00:46.069 --> 00:00:48.729
+I like to this to depict it because I think that
+
+17
+00:00:48.740 --> 00:00:52.250
+this is quite similar to what is happening in enterprises today
+
+18
+00:00:52.450 --> 00:00:56.209
+where you try to demo your new shiny AI
+
+19
+00:00:56.450 --> 00:00:59.349
+but then you are crushed while you try to
+
+20
+00:00:59.669 --> 00:01:02.330
+move it to production or scaled it up.
+
+21
+00:01:02.450 --> 00:01:05.610
+This paper, it was published about a year ago and
+
+22
+00:01:05.760 --> 00:01:07.339
+try to claim that RAG
+
+23
+00:01:07.610 --> 00:01:09.959
+does not work for enterprises.
+
+24
+00:01:10.250 --> 00:01:11.680
+Basically, for the same reason,
+
+25
+00:01:11.690 --> 00:01:15.449
+I just mentioned that people don't know how to use that.
+
+26
+00:01:15.459 --> 00:01:18.089
+And there are many, many concerns and risks.
+
+27
+00:01:18.860 --> 00:01:19.580
+When in multiple
+
+28
+00:01:19.790 --> 00:01:22.250
+surveys to enterprise companies.
+
+29
+00:01:22.260 --> 00:01:28.809
+They discover that there are two main domains of issues when trying to use AI or LLM
+
+30
+00:01:29.000 --> 00:01:30.400
+or RAG specifically
+
+31
+00:01:30.599 --> 00:01:31.720
+in enterprises.
+
+32
+00:01:31.949 --> 00:01:36.430
+One is people about knowledge and experience, which is
+
+33
+00:01:36.599 --> 00:01:39.589
+something they don't have much because of those new technologies.
+
+34
+00:01:39.599 --> 00:01:42.569
+And the other one is around the technology aspect and
+
+35
+00:01:42.580 --> 00:01:45.559
+maturity or the immaturity of those tools and frameworks.
+
+36
+00:01:46.169 --> 00:01:46.949
+In this course,
+
+37
+00:01:46.959 --> 00:01:50.150
+we're going to focus on the people aspect and more
+
+38
+00:01:50.160 --> 00:01:54.050
+specifically about the insufficient experience with RAG
+
+39
+00:01:54.150 --> 00:01:55.339
+concepts.
+
+40
+00:01:55.349 --> 00:01:59.419
+We will cover many of the RAG concepts, especially the advanced ones,
+
+41
+00:01:59.430 --> 00:02:01.669
+the ones that are needed to take them into production
+
+42
+00:02:04.449 --> 00:02:06.669
+before we jump into what is RAG,
+
+43
+00:02:06.949 --> 00:02:09.029
+It's important to remember that RAG
+
+44
+00:02:09.149 --> 00:02:13.350
+is not the only option of using LLMs in the organization
+
+45
+00:02:13.360 --> 00:02:18.360
+based on how much of the knowledge that is needed for the application
+
+46
+00:02:18.520 --> 00:02:22.020
+to be able to reply to queries of users is internal,
+
+47
+00:02:22.029 --> 00:02:24.410
+that is it's not available from the outside.
+
+48
+00:02:24.759 --> 00:02:28.279
+And when we have a lot of internal knowledge, we have to build the RAG.
+
+49
+00:02:28.630 --> 00:02:30.699
+But sometimes our system can
+
+50
+00:02:31.020 --> 00:02:33.800
+use mostly prompt engineering
+
+51
+00:02:33.940 --> 00:02:37.160
+like knowledge extraction and classification and things like that.
+
+52
+00:02:37.389 --> 00:02:40.820
+And because there is no much internal knowledge or data that is needed,
+
+53
+00:02:41.589 --> 00:02:41.960
+of course,
+
+54
+00:02:41.970 --> 00:02:45.729
+there is more advanced topics where we need to fine tune
+
+55
+00:02:45.740 --> 00:02:50.789
+the models especially when the language that is used in our system,
+
+56
+00:02:50.910 --> 00:02:52.399
+medical, legal, or
+
+57
+00:02:52.570 --> 00:02:57.669
+otherwise is more specific. It's not general and most people in the world don't
+
+58
+00:02:57.839 --> 00:03:00.270
+write a paper in it.
+
+59
+00:03:00.619 --> 00:03:02.979
+Therefore, we need to do some fine tuning.
+
+60
+00:03:03.119 --> 00:03:04.410
+We will in this course,
+
+61
+00:03:04.419 --> 00:03:08.210
+we're not going to touch a lot about the other aspects, we're going to focus on RAG.
+
+62
+00:03:08.440 --> 00:03:09.679
+But remember RAG
+
+63
+00:03:09.800 --> 00:03:14.960
+is basically only 70 or so percent of the LMM systems.
+
+64
+00:03:15.460 --> 00:03:19.789
+OK. So let's see a quick diagram of a simple retrieval 
+
+65
+00:03:20.100 --> 00:03:22.600
+ augmented generation system. It has
+
+66
+00:03:22.729 --> 00:03:24.720
+the user asking a query.
+
+67
+00:03:24.910 --> 00:03:30.539
+The first step is to retrieve the relevant information for the query from
+
+68
+00:03:30.720 --> 00:03:32.759
+some kind of a document database.
+
+69
+00:03:32.770 --> 00:03:37.679
+Usually using a vector index to have a semantic search.
+
+70
+00:03:38.100 --> 00:03:40.389
+And then we take the retrieved documents,
+
+71
+00:03:40.399 --> 00:03:44.589
+we rank them and we choose which of them we want to include
+
+72
+00:03:44.600 --> 00:03:49.320
+in our prompt to the generation step, using a large language model.
+
+73
+00:03:49.539 --> 00:03:55.119
+And then the reply will come based on the real data, less hallucinations,
+
+74
+00:03:55.130 --> 00:03:56.880
+less mistakes, more specific.
+
+75
+00:03:57.690 --> 00:04:01.139
+There is another aspect, we really don't talk a lot about it,
+
+76
+00:04:01.149 --> 00:04:03.369
+how we will index the data. In this course,
+
+77
+00:04:03.380 --> 00:04:05.610
+we spend most of the time on improving
+
+78
+00:04:05.619 --> 00:04:08.949
+the retrieval by improving the indexing process.
+
+79
+00:04:10.929 --> 00:04:13.389
+This diagram just added the jigsaw
+
+80
+00:04:13.729 --> 00:04:19.048
+puzzle aspect and I want you to think about building a system in a modular way.
+
+81
+00:04:19.059 --> 00:04:22.029
+It's not so important to choose the model.
+
+82
+00:04:22.040 --> 00:04:24.869
+Now, the LMM model or the vector database or
+
+83
+00:04:25.079 --> 00:04:27.230
+the embedding model and so on.
+
+84
+00:04:27.470 --> 00:04:31.850
+In this course, we're going to learn how to evaluate them and how to tweak them.
+
+85
+00:04:31.859 --> 00:04:34.739
+But we know the technology is moving very, very quickly.
+
+86
+00:04:34.750 --> 00:04:41.239
+The best LLM model today might not be the best tomorrow, in accuracy in cost and
+
+87
+00:04:41.450 --> 00:04:44.459
+in scale in speed in context and so on.
+
+88
+00:04:44.549 --> 00:04:47.929
+And the same for other parts like the vector database and so on.
+
+89
+00:04:47.940 --> 00:04:50.750
+So when you build a system, it should be modular.
+
+90
+00:04:50.970 --> 00:04:55.049
+And as I said in this course, we're going to focus on the concept which are common
+
+91
+00:04:55.290 --> 00:04:59.359
+to any of the tools you're going to select and each one
+
+92
+00:04:59.369 --> 00:05:05.070
+of them will offer one way or another of this concept in its configurations
+
+93
+00:05:06.089 --> 00:05:08.149
+in this course. This is only introduction.
+
+94
+00:05:08.160 --> 00:05:10.670
+So we're not going to dive into all the concepts here,
+
+95
+00:05:10.679 --> 00:05:14.609
+but we're going to talk about a few advanced topics,
+
+96
+00:05:15.019 --> 00:05:17.109
+embedding and chunking and
+
+97
+00:05:17.429 --> 00:05:20.200
+enrichment and hybrid search and so on.
+
+98
+00:05:20.209 --> 00:05:23.420
+At the end of the course, you will be much more familiar with this diagram.
+
+99
+00:05:23.429 --> 00:05:28.600
+You'll be able to take it and build something powerful and as advanced as this one
+
+100
+00:05:28.820 --> 00:05:30.350
+for your organization,
+
+101
+00:05:30.839 --> 00:05:36.670
+we have a repository that you can use for this course. You have the address here
+
+102
+00:05:36.869 --> 00:05:40.899
+and it includes a few of the diagrams that we just saw
+
+103
+00:05:41.160 --> 00:05:44.019
+and a few Jupyter notebooks
+
+104
+00:05:44.209 --> 00:05:47.709
+that will go over each one of the topics
+
+105
+00:05:47.720 --> 00:05:49.980
+we'll start with the first one of the simple RAG,
+
+106
+00:05:50.250 --> 00:05:54.760
+but each one of the topics we're going to evaluate that, see how it's working,
+
+107
+00:05:54.769 --> 00:05:55.579
+understand
+
+108
+00:05:55.809 --> 00:05:58.500
+a bit under the hood, what is going on there.
+
+109
+00:05:58.510 --> 00:06:01.700
+And so you would be able to use it in a much better way
+

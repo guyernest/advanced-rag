@@ -1,0 +1,629 @@
+WEBVTT
+
+0
+00:00:00.009 --> 00:00:04.550
+To see the example of how to index and search image based document,
+
+1
+00:00:04.559 --> 00:00:06.119
+we will go over this notebook, the
+
+2
+00:00:06.289 --> 00:00:06.369
+multimodal
+
+3
+00:00:06.679 --> 00:00:07.079
+PDF.
+
+4
+00:00:08.090 --> 00:00:11.079
+we have the same visual improvements as always.
+
+5
+00:00:11.090 --> 00:00:18.579
+Now let's load some PDFs. We have here a PDF for a manual for a device that I purchased.
+
+6
+00:00:18.659 --> 00:00:21.750
+So remember we are not going to use the text aspect of this
+
+7
+00:00:21.760 --> 00:00:24.920
+PDF because we are afraid we might miss a lot of the visual
+
+8
+00:00:25.135 --> 00:00:27.204
+cues that are in the image.
+
+9
+00:00:27.465 --> 00:00:30.805
+Therefore, we will just take the PDF and convert it into an image.
+
+10
+00:00:31.034 --> 00:00:35.384
+We will do that for all the PDFs in this directory.
+
+11
+00:00:35.395 --> 00:00:37.794
+I downloaded all the manuals of this device.
+
+12
+00:00:37.805 --> 00:00:41.915
+We see that we have a few images here, all from this user guide.
+
+13
+00:00:42.939 --> 00:00:45.720
+Let's see a quick view of how it looks.
+
+14
+00:00:45.729 --> 00:00:48.779
+So these are the pages, as you can guess there are some titles and
+
+15
+00:00:48.790 --> 00:00:53.840
+images and explanation each one of the buttons, and options in this device.
+
+16
+00:00:53.849 --> 00:00:54.939
+It's a simple example,
+
+17
+00:00:54.950 --> 00:00:58.439
+but it represents nicely the capabilities of the image models.
+
+18
+00:01:00.080 --> 00:01:03.180
+So now let's download the image model, the
+
+19
+00:01:03.569 --> 00:01:03.650
+KolPali
+
+20
+00:01:03.770 --> 00:01:07.769
+model. We are loading it as usually from the Hugging-Face
+
+21
+00:01:08.569 --> 00:01:08.589
+Hub.
+
+22
+00:01:11.059 --> 00:01:14.720
+It takes a few seconds to download all the parameters of the model.
+
+23
+00:01:15.059 --> 00:01:16.839
+OK. So now we have the model
+
+24
+00:01:17.639 --> 00:01:18.889
+and we can
+
+25
+00:01:19.089 --> 00:01:21.370
+start encoding images.
+
+26
+00:01:21.379 --> 00:01:23.819
+We'll take the first image from the PDF
+
+27
+00:01:23.830 --> 00:01:27.379
+that we just converted and we'll create embedding.
+
+28
+00:01:27.709 --> 00:01:29.819
+It takes a bit of a time because as you can guess,
+
+29
+00:01:29.830 --> 00:01:33.230
+we are loading the image into the GPU and then we
+
+30
+00:01:33.239 --> 00:01:36.620
+are running the model on it and calculate all the embedding weights.
+
+31
+00:01:36.809 --> 00:01:41.540
+Let's see, what did we get. So remember we started to discuss about quantization.
+
+32
+00:01:41.639 --> 00:01:46.580
+So remember that now we are using the float 16 as the base for our encoding,
+
+33
+00:01:46.779 --> 00:01:48.610
+but let's print it a bit nicer.
+
+34
+00:01:48.620 --> 00:01:52.730
+So we create a table and the table will see the shapes of the image embedding.
+
+35
+00:01:52.739 --> 00:01:54.139
+And what does it mean?
+
+36
+00:01:54.150 --> 00:01:59.370
+So we have a single document, one image, we have more than 1000 tokens and
+
+37
+00:01:59.660 --> 00:02:01.339
+the size is 128.
+
+38
+00:02:01.779 --> 00:02:04.500
+Remember. So this is a single image, single document,
+
+39
+00:02:04.610 --> 00:02:06.019
+and we didn't do any chunking.
+
+40
+00:02:06.029 --> 00:02:12.270
+We just convert it into a set of multi vectors, more than 1000 to be exact.
+
+41
+00:02:12.279 --> 00:02:15.889
+And the vector size of each of these vectors is 128.
+
+42
+00:02:15.899 --> 00:02:19.020
+So now it's time to load it into a vector database. Here, I'm using this
+
+43
+00:02:19.259 --> 00:02:20.800
+in-memory vector database.
+
+44
+00:02:20.809 --> 00:02:23.740
+But as you can guess there are a few other options out there, some of them local,
+
+45
+00:02:23.750 --> 00:02:26.520
+some of them remote and they will have the same capabilities.
+
+46
+00:02:27.990 --> 00:02:30.669
+We create a client, we calculate the vector size,
+
+47
+00:02:30.679 --> 00:02:35.009
+the 128 that we need to create the parameters of our database.
+
+48
+00:02:35.820 --> 00:02:38.250
+We defined the concept of multi vector.
+
+49
+00:02:38.259 --> 00:02:42.199
+So this is one enhancement to the way that we created vectors before. 
+
+50
+00:02:42.330 --> 00:02:45.470
+Before, we had for each chunk, a single vector.
+
+51
+00:02:45.479 --> 00:02:49.720
+Now we have a single document that is encoded into 1000 or
+
+52
+00:02:49.729 --> 00:02:53.289
+so vectors and all of them are pointing to the same document.
+
+53
+00:02:53.380 --> 00:02:55.759
+This is the multi vector that we want to create
+
+54
+00:02:55.770 --> 00:02:58.639
+this database and a few others that support this functionality.
+
+55
+00:03:00.809 --> 00:03:04.710
+Next, we're going to do the quantization as we discussed before.
+
+56
+00:03:04.720 --> 00:03:10.800
+If we have too many vectors, we take a lot of memory and time to store the data,
+
+57
+00:03:10.809 --> 00:03:11.589
+index the data,
+
+58
+00:03:11.740 --> 00:03:12.789
+search the data.
+
+59
+00:03:12.970 --> 00:03:13.970
+So we'll create a
+
+60
+00:03:14.119 --> 00:03:16.169
+simple quantization here. We're using
+
+61
+00:03:16.320 --> 00:03:19.389
+scalar quantization that we discussed. So we are using
+
+62
+00:03:19.710 --> 00:03:24.020
+eight bit instead of 16 bit to represent each one of the values.
+
+63
+00:03:24.110 --> 00:03:28.529
+We're going do a sampling to the quantile of 0.99.
+
+64
+00:03:28.539 --> 00:03:33.449
+So remember, we don't have the outliers that we might have in a regular distribution.
+
+65
+00:03:33.729 --> 00:03:38.960
+And we also allow the database to put some of the data on disk, because we're not sure
+
+66
+00:03:38.970 --> 00:03:41.979
+that our machine will be able to handle everything
+
+67
+00:03:41.990 --> 00:03:44.210
+in RAM, although it will improve the performance.
+
+68
+00:03:45.679 --> 00:03:49.460
+So now we have those definitions. It's time to create the collection.
+
+69
+00:03:49.630 --> 00:03:53.820
+We are giving it the name and the parameters that we just defined:
+
+70
+00:03:53.929 --> 00:03:56.820
+the multi vector and the quantization.
+
+71
+00:03:58.080 --> 00:04:01.880
+And this is a quick process. We're just creating and defining the collection.
+
+72
+00:04:02.050 --> 00:04:03.960
+Now we need to upload,
+
+73
+00:04:04.100 --> 00:04:06.619
+upsert the images to the vector database.
+
+74
+00:04:06.889 --> 00:04:11.520
+Because it's a sensitive process, we can have this kind of a helper function
+
+75
+00:04:11.699 --> 00:04:13.850
+that will do retries automatically.
+
+76
+00:04:13.860 --> 00:04:18.600
+So we are doing this decoration on the regular function of the upsert.
+
+77
+00:04:21.468 --> 00:04:24.289
+And now it's time to do the actual upsert.
+
+78
+00:04:24.299 --> 00:04:26.539
+So we're going to have a progress bar to show us where we are.
+
+79
+00:04:26.549 --> 00:04:29.188
+We calculate how many images overall we need.
+
+80
+00:04:29.329 --> 00:04:30.528
+We can use batching.
+
+81
+00:04:30.539 --> 00:04:32.878
+This is important because it's a long process and
+
+82
+00:04:32.889 --> 00:04:35.148
+we might have hundreds and thousands of images.
+
+83
+00:04:35.158 --> 00:04:36.398
+If we do them one by one,
+
+84
+00:04:36.408 --> 00:04:39.908
+we are missing the many of the capabilities of our modern GPUs.
+
+85
+00:04:39.919 --> 00:04:43.248
+So here I'm using the batch size of 4,
+
+86
+00:04:44.100 --> 00:04:47.779
+and we go over each one of the documents and we will do the encoding.
+
+87
+00:04:47.929 --> 00:04:49.399
+And after the encoding,
+
+88
+00:04:49.410 --> 00:04:54.670
+we will create a point, and we will upsert the point into the vector database with some
+
+89
+00:04:54.679 --> 00:04:59.079
+ID, and some payload, that will allow us also to retrieve the images later on.
+
+90
+00:04:59.850 --> 00:05:03.279
+So let's start the process. It will take a couple of minutes.
+
+91
+00:05:15.480 --> 00:05:16.649
+Once it is done,
+
+92
+00:05:17.799 --> 00:05:18.809
+we can do the index thing.
+
+93
+00:05:18.820 --> 00:05:20.980
+It is the best practice that when you upload,
+
+94
+00:05:20.989 --> 00:05:23.929
+you will disable the index and when you are done with the upload,
+
+95
+00:05:23.940 --> 00:05:26.190
+you can re enable and recalculate the indexes.
+
+96
+00:05:27.579 --> 00:05:31.519
+And let's see what do we have. So here is our collection.
+
+97
+00:05:31.700 --> 00:05:36.000
+It's green. We have a few documents, eight documents to be exact.
+
+98
+00:05:36.010 --> 00:05:38.200
+This is the small data that we have here,
+
+99
+00:05:38.220 --> 00:05:41.359
+and all the parameters that we define like quantization.
+
+100
+00:05:41.670 --> 00:05:45.760
+We can also see the documents that we have there. We're using the scroll command.
+
+101
+00:05:45.769 --> 00:05:50.970
+So we have those documents. The ID that we generated, this document
+
+102
+00:05:50.980 --> 00:05:53.970
+in page three, and this document in page four and so on,
+
+103
+00:05:54.190 --> 00:05:57.890
+we might have a multiple vectors to one of the pages.
+
+104
+00:06:01.040 --> 00:06:03.500
+And it's time to do the actual search.
+
+105
+00:06:03.970 --> 00:06:07.190
+So overall we did the indexing, it seems very, very similar.
+
+106
+00:06:07.200 --> 00:06:11.980
+We just use a different embedding and we had some parameters on the vector database.
+
+107
+00:06:11.989 --> 00:06:12.940
+Let's do the search.
+
+108
+00:06:12.950 --> 00:06:17.260
+It is also quite similar to what we did before the query is "how do I answer the call?"
+
+109
+00:06:17.269 --> 00:06:20.459
+This is a headset that connects to my phone and I can answer a call.
+
+110
+00:06:20.470 --> 00:06:24.040
+somehow. Again, I don't know exactly how. Three are some buttons there.
+
+111
+00:06:24.170 --> 00:06:26.059
+So this will be the query,
+
+112
+00:06:26.619 --> 00:06:27.850
+we will encode it.
+
+113
+00:06:27.859 --> 00:06:32.600
+Remember that we need to encode it with the same encoder that we encoded the images,
+
+114
+00:06:32.609 --> 00:06:33.160
+let's see,
+
+115
+00:06:35.329 --> 00:06:40.670
+and when we look on the embedding shape, we can see that we have a single query.
+
+116
+00:06:40.839 --> 00:06:43.630
+There are 21 different vectors.
+
+117
+00:06:43.640 --> 00:06:48.179
+Remember that when we are encoding of a query using a regular text embedding,
+
+118
+00:06:48.190 --> 00:06:49.269
+you will have only one.
+
+119
+00:06:49.279 --> 00:06:52.959
+Sometimes if it's a long text, you might think that maybe it will 2, 3 tokens.
+
+120
+00:06:53.130 --> 00:07:00.515
+But even if I have 1, 2, 3, 6 words in my query, it is encoded into 21 vectors.
+
+121
+00:07:00.524 --> 00:07:03.404
+Those vectors are representing different aspects,
+
+122
+00:07:03.415 --> 00:07:06.295
+image aspects of this query that I did.
+
+123
+00:07:06.304 --> 00:07:11.015
+So now I can go and retrieve it from the images in my index, in my database.
+
+124
+00:07:12.350 --> 00:07:17.200
+We'll turn it into a multi vector query and do the search. Search is very,
+
+125
+00:07:17.209 --> 00:07:19.790
+very quick is exactly like the query that we
+
+126
+00:07:19.799 --> 00:07:22.679
+did before when you calculate the distance between the vectors
+
+127
+00:07:23.160 --> 00:07:24.920
+and we have those results.
+
+128
+00:07:26.179 --> 00:07:31.920
+So we have the first document. The score is 14.28. The second one is seven.
+
+129
+00:07:32.049 --> 00:07:33.890
+So I can guess that this page is probably
+
+130
+00:07:33.899 --> 00:07:36.600
+the most likely one that will answer my question.
+
+131
+00:07:39.140 --> 00:07:43.200
+Let's see the results, the images we'll print them out using
+
+132
+00:07:44.190 --> 00:07:44.220
+Matplotlib.
+
+133
+00:07:45.250 --> 00:07:47.369
+So here are the top three
+
+134
+00:07:47.630 --> 00:07:51.029
+images and this is the 14.19.
+
+135
+00:07:51.040 --> 00:07:55.089
+This is probably the best image to send to our generation model. So now let's do that.
+
+136
+00:07:55.100 --> 00:07:58.529
+Let's call the generation model using the retrieve document.
+
+137
+00:07:58.540 --> 00:08:01.720
+But this document is an image. We encode the image to the format of the
+
+138
+00:08:01.910 --> 00:08:02.230
+LLM.
+
+139
+00:08:03.029 --> 00:08:06.880
+This is the best image. Now it's encoded in base 64
+
+140
+00:08:11.559 --> 00:08:14.859
+and we can call Claude 3.5.
+
+141
+00:08:14.869 --> 00:08:16.899
+We'll provide the image,
+
+142
+00:08:16.910 --> 00:08:22.089
+we'll provide the query text, and let's see how the reply goes.
+
+143
+00:08:22.369 --> 00:08:25.059
+So "according to the image to answer a call on this device, you
+
+144
+00:08:25.489 --> 00:08:27.329
+simply need to click the multi
+
+145
+00:08:27.470 --> 00:08:29.760
+function button once" and so on. So this is,
+
+146
+00:08:29.910 --> 00:08:35.390
+if you see a diagram, so answer a call, it's click once exactly what we expected.
+
+147
+00:08:35.669 --> 00:08:38.659
+we can play around and ask a different question
+
+148
+00:08:39.109 --> 00:08:40.580
+here. I have
+
+149
+00:08:41.429 --> 00:08:42.989
+"what is this flashing light?
+
+150
+00:08:42.999 --> 00:08:48.008
+If it's flashing red and blue", we'll do the same process, encode the query
+
+151
+00:08:51.929 --> 00:08:54.770
+and "the LED is flashing red and blue to indicate
+
+152
+00:08:54.780 --> 00:08:58.020
+that the device is in pairing mode" and so on.
+
+153
+00:08:58.030 --> 00:08:58.390
+So
+
+154
+00:08:58.590 --> 00:09:00.809
+we basically took those images
+
+155
+00:09:00.979 --> 00:09:05.940
+and encoded them, retrieved them and we used them to generate replies like a regular RAG.
+
+156
+00:09:05.950 --> 00:09:10.049
+But instead of text, we have images as the input to a generation model.

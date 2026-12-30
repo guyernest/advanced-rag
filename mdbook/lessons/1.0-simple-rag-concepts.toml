@@ -1,0 +1,15 @@
+id = "1.0-simple-rag-concepts"
+title = "Simple RAG System Concepts"
+notes = "src/1.0-simple-rag-concepts.md"
+transcript = "transcripts/1.0-simple-rag-concepts.vtt"
+
+[video]
+youtube = "EOgNh9mijAE"
+duration_s = 203
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 203
+summary = ""

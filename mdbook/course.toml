@@ -1,0 +1,66 @@
+id = "advanced-rag"
+title = "Mastering LLM with Advanced RAG"
+language = "en"
+min_items_per_lesson = 8
+min_cards_per_lesson = 3
+
+[[units]]
+id = "u0"
+title = "Introduction"
+lessons = ["0.0-introduction"]
+
+[[units]]
+id = "u1"
+title = "Simple RAG"
+lessons = [
+    "1.0-simple-rag-concepts",
+    "1.1-simple-rag-lab",
+    "1.2-recall-precision-tradeoff",
+]
+
+[[units]]
+id = "u2"
+title = "Embedding"
+lessons = [
+    "2.0-embedding-introduction",
+    "2.1-embedding-lab-tokenization",
+    "2.2-embedding-lab-vocabulary",
+    "2.3-embedding-lab-sentence-embedding",
+    "2.4-embedding-lab-context-embedding",
+    "2.5-embedding-lab-summary",
+]
+
+[[units]]
+id = "u3"
+title = "Chunking"
+lessons = [
+    "3.0-chunking-introduction",
+    "3.1-semantic-chunking-lab",
+]
+
+[[units]]
+id = "u4"
+title = "Chunk enrichment and query alignment"
+lessons = [
+    "4.0-chunking-strategies",
+    "4.1-context-enrichment-lab",
+    "4.2-query-document-misalignment",
+    "4.3-reverse-hyde-lab",
+]
+
+[[units]]
+id = "u5"
+title = "Hybrid search and reranking"
+lessons = [
+    "5.0-hybrid-search-introduction",
+    "5.1-hybrid-search-lab",
+    "5.2-reranking-lab",
+]
+
+[[units]]
+id = "u6"
+title = "Multimodal RAG"
+lessons = [
+    "6.0-multimodal-introduction",
+    "6.1-multimodal-lab",
+]
