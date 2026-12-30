@@ -5,6 +5,8 @@ deeper into the various problems and solutions when building a RAG system in ent
 
 The course is available on [edX](https://www.edx.org/learn/computer-science/pragmatic-ai-labs-advanced-rag).
 
+The course in written form, one chapter per video lesson with its transcript, is being built in [mdbook/](mdbook/); it holds the structure so far.
+
 ## Simple RAG Flow
 
 ![Naive RAG](images/Naiive_RAG.png)

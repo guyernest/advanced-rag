@@ -1,0 +1,337 @@
+WEBVTT
+
+0
+00:00:00.009 --> 00:00:03.420
+The topic of chunking is important, and we need to spend a few
+
+1
+00:00:03.430 --> 00:00:07.239
+more minutes talking about it, and see what other options we have there.
+
+2
+00:00:07.329 --> 00:00:08.970
+So we talk about the way to chunk it
+
+3
+00:00:08.979 --> 00:00:12.600
+based on characters, and tokens, and sentences, or paragraphs.
+
+4
+00:00:12.609 --> 00:00:15.810
+We saw the example of the notebook with the semantic chunking,
+
+5
+00:00:15.819 --> 00:00:17.100
+which is very popular.
+
+6
+00:00:17.395 --> 00:00:21.854
+But we also started to talk about how do we add the context of the document.
+
+7
+00:00:21.895 --> 00:00:23.784
+Once we split it into smaller chunks,
+
+8
+00:00:23.795 --> 00:00:25.915
+we might lose important information from the overall
+
+9
+00:00:25.924 --> 00:00:28.145
+document. We saw in the previous example,
+
+10
+00:00:28.155 --> 00:00:30.715
+how we can add the title to the chunk.
+
+11
+00:00:30.725 --> 00:00:34.314
+It's a simple way to make sure that we don't lose the context altogether.
+
+12
+00:00:34.639 --> 00:00:36.810
+So we can have it as part of the metadata.
+
+13
+00:00:36.819 --> 00:00:39.500
+We saw the links that we can have for the previous,
+
+14
+00:00:39.509 --> 00:00:42.810
+next document, or the section that the chunk is part of.
+
+15
+00:00:42.869 --> 00:00:43.639
+But we can also use
+
+16
+00:00:43.930 --> 00:00:44.549
+LLM for that. In
+
+17
+00:00:44.750 --> 00:00:48.020
+the next example, we can see how we can take the chunk,
+
+18
+00:00:48.029 --> 00:00:52.130
+send the document and how we can generate a short summary of the
+
+19
+00:00:52.139 --> 00:00:56.580
+chunk in the context of the overall document and concatenate it to into the
+
+20
+00:00:56.709 --> 00:00:57.599
+chunk itself.
+
+21
+00:00:57.610 --> 00:01:02.779
+So the encoding of the chunk and the context will be richer and more relevant.
+
+22
+00:01:03.419 --> 00:01:06.160
+We should also talk a bit about what happens if your
+
+23
+00:01:06.169 --> 00:01:10.550
+document might have diagrams, and mathematical equations, and tables, and charts.
+
+24
+00:01:10.559 --> 00:01:10.839
+And
+
+25
+00:01:11.110 --> 00:01:12.739
+it is kind of a mixed media. In
+
+26
+00:01:13.199 --> 00:01:14.849
+this sense, we can use the
+
+27
+00:01:15.199 --> 00:01:16.139
+LLMs we saw before.
+
+28
+00:01:16.150 --> 00:01:18.839
+But remember that if your documents might have this information,
+
+29
+00:01:19.099 --> 00:01:22.059
+you can have this as part of the encoding.
+
+30
+00:01:22.269 --> 00:01:24.639
+Therefore, you can retrieve those parts,
+
+31
+00:01:24.650 --> 00:01:28.160
+those chunks of the document and send them to the generation.
+
+32
+00:01:28.169 --> 00:01:32.160
+The generation model can benefit from that and use that whether
+
+33
+00:01:32.169 --> 00:01:35.599
+to create an answer or to embed it in its answer.
+
+34
+00:01:36.690 --> 00:01:39.080
+The overall theme of this course is that you can use
+
+35
+00:01:39.269 --> 00:01:42.260
+LLM in multiple places. So it's not only the generation
+
+36
+00:01:42.430 --> 00:01:43.629
+and the encoding.
+
+37
+00:01:43.769 --> 00:01:47.069
+You can have different models in each one of them and
+
+38
+00:01:47.080 --> 00:01:50.550
+you can add LLM for enrichment like we do now, the reranking
+
+39
+00:01:50.750 --> 00:01:52.029
+that we will do later and so on.
+
+40
+00:01:52.040 --> 00:01:57.150
+So the ability to add LLM to the flow of your RAG application,
+
+41
+00:01:57.290 --> 00:02:01.029
+different models that some of them you can fine tune and some of them you can
+
+42
+00:02:01.180 --> 00:02:03.449
+pick and select based on the use case,
+
+43
+00:02:03.459 --> 00:02:06.510
+will make sure that the application works much better.
+
+44
+00:02:07.730 --> 00:02:11.179
+So to summarize the chunking module, we have multiple methods.
+
+45
+00:02:11.190 --> 00:02:15.119
+We talked about the fixed length, sentences, or paragraphs base
+
+46
+00:02:15.130 --> 00:02:18.899
+chunking, which are simpler and faster to calculate.
+
+47
+00:02:18.910 --> 00:02:21.550
+And we can have the sliding windows to have overlaps.
+
+48
+00:02:21.720 --> 00:02:28.005
+So the encoding can capture the semantic of the sentence and its surrounding.
+
+49
+00:02:28.024 --> 00:02:30.434
+We saw the example of the semantic chunking it's
+
+50
+00:02:30.445 --> 00:02:33.074
+highlighted here because it's quite popular and very powerful,
+
+51
+00:02:33.085 --> 00:02:34.085
+and very scalable.
+
+52
+00:02:34.095 --> 00:02:38.255
+So it can process a much more complicated documents than
+
+53
+00:02:38.264 --> 00:02:40.955
+the simple one that we can do with the simpler methods
+
+54
+00:02:40.964 --> 00:02:41.485
+above.
+
+55
+00:02:41.804 --> 00:02:46.104
+we saw the recursive chunking that try to see the documents overall hierarchy
+
+56
+00:02:46.205 --> 00:02:47.544
+and split it
+
+57
+00:02:47.554 --> 00:02:50.645
+in the best way. We saw in the visualization of the output is better
+
+58
+00:02:50.654 --> 00:02:51.345
+this way.
+
+59
+00:02:51.899 --> 00:02:54.520
+The next example, we're going to see is the context enrichment.
+
+60
+00:02:54.529 --> 00:02:58.520
+We take the chunks and we enrich them with the overall document context.
+
+61
+00:02:58.529 --> 00:03:01.600
+It's good for long documents that have multiple aspects.
+
+62
+00:03:01.610 --> 00:03:03.940
+But still you want to have the overall context
+
+63
+00:03:03.949 --> 00:03:06.309
+to make sure that you retrieve the relevant part,
+
+64
+00:03:06.320 --> 00:03:07.880
+when the query comes. We saw
+
+65
+00:03:07.994 --> 00:03:13.205
+some examples of multimodal: tables, images, charts and so on.
+
+66
+00:03:13.264 --> 00:03:15.934
+If your documents have this mixed media,
+
+67
+00:03:15.945 --> 00:03:19.625
+you need to have the option to encode that it can be done by sending to the
+
+68
+00:03:19.634 --> 00:03:23.975
+LLM the mixed media and ask it to describe it, and then use it for the encoding.
+
+69
+00:03:24.330 --> 00:03:26.130
+Remember that the generation model might be
+
+70
+00:03:26.139 --> 00:03:28.490
+more powerful and can handle multimodal.
+
+71
+00:03:28.539 --> 00:03:32.610
+But if you don't have it in the retrieval part, you won't get those chunks.
+
+72
+00:03:32.850 --> 00:03:36.479
+And the last option going back to the theme that you can have LLM
+
+73
+00:03:36.639 --> 00:03:41.100
+to do many of the parts here. Not just to apply some kind of an algorithm.
+
+74
+00:03:41.330 --> 00:03:45.550
+You will send the document to the LLM and ask it,
+
+75
+00:03:45.559 --> 00:03:48.830
+"please split this document into chunks,
+
+76
+00:03:48.839 --> 00:03:51.270
+make sure that the chunks are not shorter than
+
+77
+00:03:51.279 --> 00:03:54.110
+100 tokens, and not longer than 500 tokens.
+
+78
+00:03:54.270 --> 00:03:56.300
+Keep the semantic relevancy" and so on.
+
+79
+00:03:56.309 --> 00:03:58.990
+So you can use in your prompt a lot of the instructions that
+
+80
+00:03:59.000 --> 00:04:03.089
+you might otherwise put as parameters into any of the other algorithms.
+
+81
+00:04:03.309 --> 00:04:03.960
+And let the
+
+82
+00:04:04.229 --> 00:04:05.970
+LLM do the splitting for you.
+
+83
+00:04:05.979 --> 00:04:10.300
+So now let's go and check the next example of how you can enrich your chunks.

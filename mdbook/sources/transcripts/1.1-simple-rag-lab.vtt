@@ -1,0 +1,545 @@
+WEBVTT
+
+0
+00:00:00.009 --> 00:00:00.810
+In this course,
+
+1
+00:00:00.819 --> 00:00:05.869
+we're going to use a set of Jupyter notebooks that will allow us to run the code,
+
+2
+00:00:05.880 --> 00:00:08.989
+see how it's working, examine the output and so on.
+
+3
+00:00:09.329 --> 00:00:10.189
+You can use this
+
+4
+00:00:10.409 --> 00:00:12.029
+GitHub repository with all
+
+5
+00:00:12.359 --> 00:00:13.829
+the notebooks.
+
+6
+00:00:13.840 --> 00:00:15.890
+There are also some explanations,
+
+7
+00:00:15.899 --> 00:00:19.629
+some diagrams that you can explore, explanations
+
+8
+00:00:19.639 --> 00:00:21.729
+of the different problems we're going to solve
+
+9
+00:00:22.209 --> 00:00:28.760
+and a quick set up. So you can either follow the notebook here by just
+
+10
+00:00:29.100 --> 00:00:32.950
+clicking them and see this kind of a static view of it
+
+11
+00:00:33.090 --> 00:00:35.229
+or you can go
+
+12
+00:00:36.110 --> 00:00:37.970
+and install it locally.
+
+13
+00:00:38.090 --> 00:00:43.729
+There are two options to run all the dependencies. One is the traditional pip,
+
+14
+00:00:43.889 --> 00:00:45.529
+all the code is in Python
+
+15
+00:00:45.889 --> 00:00:49.590
+or you can use UV. It's much faster using Rust
+
+16
+00:00:49.819 --> 00:00:53.729
+and Rust is a growing language now alongside Python Qdrant
+
+17
+00:00:54.209 --> 00:00:57.549
+that we are going to use is written in Rust and so on. So
+
+18
+00:00:57.799 --> 00:00:58.830
+the database
+
+19
+00:00:59.650 --> 00:01:06.809
+enjoys the performance of Rust. So feel free to follow the notebooks, either in the
+
+20
+00:01:07.059 --> 00:01:09.709
+GitHub website or run it locally.
+
+21
+00:01:09.910 --> 00:01:11.510
+So here I'm going to use
+
+22
+00:01:11.800 --> 00:01:16.370
+my visual studio code environment powered by Cursor.
+
+23
+00:01:16.650 --> 00:01:19.190
+And we're going to run the code here.
+
+24
+00:01:19.720 --> 00:01:23.069
+So this is the simple RAG implementation.
+
+25
+00:01:23.080 --> 00:01:27.230
+The first notebook in our journey, we're going to see what is the
+
+26
+00:01:27.339 --> 00:01:28.879
+"happy path" of using RAG.
+
+27
+00:01:29.389 --> 00:01:32.139
+We're going to load a small database
+
+28
+00:01:32.279 --> 00:01:37.580
+and we're going to encode some of the columns and then we will apply the retrieval
+
+29
+00:01:37.739 --> 00:01:41.199
+augmentation generation to see the output.
+
+30
+00:01:41.510 --> 00:01:42.889
+To make it a bit clearer.
+
+31
+00:01:42.900 --> 00:01:50.129
+I'm using the rich Python library to make the output stand out and be easier to
+
+32
+00:01:50.139 --> 00:01:53.089
+understand and read using console with the custom
+
+33
+00:01:53.099 --> 00:01:56.129
+theme that works well in dark mode.
+
+34
+00:01:57.239 --> 00:02:01.010
+First, as we mentioned, we're going to take a simple
+
+35
+00:02:01.129 --> 00:02:01.870
+data,
+
+36
+00:02:02.010 --> 00:02:06.589
+few thousands of rated wines in a CSV file
+
+37
+00:02:07.230 --> 00:02:10.479
+and we are going to turn it into records so we can then
+
+38
+00:02:10.690 --> 00:02:12.449
+use it to load the data.
+
+39
+00:02:12.820 --> 00:02:17.649
+Here are some examples of the data with the name, we have the region
+
+40
+00:02:17.910 --> 00:02:20.589
+variety, rating, the notes and and so on.
+
+41
+00:02:20.690 --> 00:02:22.490
+a few thousands of those.
+
+42
+00:02:24.410 --> 00:02:26.649
+As you remember the first step in the indexing,
+
+43
+00:02:26.660 --> 00:02:31.350
+the zero step is to encode the documents and to put them in the Qdrant
+
+44
+00:02:31.520 --> 00:02:37.190
+database. So here is our content database. We're going to run it in memory.
+
+45
+00:02:37.199 --> 00:02:41.600
+There are options to run it on disk or remotely in the cloud and so on.
+
+46
+00:02:41.610 --> 00:02:45.029
+Here for the simple example, we use memory
+
+47
+00:02:46.270 --> 00:02:51.360
+and the embedding. For embedding, we will use the library from Hugging-Face the
+
+48
+00:02:51.559 --> 00:02:52.990
+sentence transformer,
+
+49
+00:02:53.000 --> 00:02:57.169
+we're going to dive much deeper into it in the second notebook.
+
+50
+00:02:57.210 --> 00:03:01.970
+But for now, we're going to load one of the popular models and use it as is.
+
+51
+00:03:02.360 --> 00:03:05.020
+We're going to create a collection,
+
+52
+00:03:05.149 --> 00:03:06.100
+we're going to call it "top
+
+53
+00:03:06.250 --> 00:03:08.149
+wines". We're going to give it a name.
+
+54
+00:03:08.160 --> 00:03:15.580
+The parameters of the vectors are the size of the embedding model.
+
+55
+00:03:15.589 --> 00:03:21.970
+So the encoder here is the one defining how wide is each one of our vectors,
+
+56
+00:03:21.979 --> 00:03:23.050
+how many dimensions.
+
+57
+00:03:23.059 --> 00:03:26.330
+And, and we will can talk a lot about dimensions in the second
+
+58
+00:03:26.639 --> 00:03:30.369
+notebook. And we're going to use a distance function
+
+59
+00:03:30.380 --> 00:03:33.710
+or what is the proximity between the vectors using the
+
+60
+00:03:33.960 --> 00:03:34.279
+cosine.
+
+61
+00:03:36.039 --> 00:03:41.250
+Once we have this definition, we can upload all the vectors into the database.
+
+62
+00:03:41.259 --> 00:03:46.309
+So we're going to go over each one of the records in our data set
+
+63
+00:03:46.429 --> 00:03:49.339
+and we're going to encode the notes. If you remember
+
+64
+00:03:49.929 --> 00:03:54.289
+the notes is the long textual part of each one of the records.
+
+65
+00:03:55.820 --> 00:04:00.520
+And we're going to use that for our encoding, and for our semantic search.
+
+66
+00:04:01.509 --> 00:04:05.089
+once we finish this upload, it can take about a minute.
+
+67
+00:04:05.100 --> 00:04:08.410
+It depends on the speed of your machine.
+
+68
+00:04:09.300 --> 00:04:14.759
+We're going to see that we have the collection, it's green, it's ready for us to use.
+
+69
+00:04:14.850 --> 00:04:18.149
+We see that we have about 3000 vectors,
+
+70
+00:04:18.160 --> 00:04:21.970
+records, that are documents that were uploaded,
+
+71
+00:04:22.660 --> 00:04:26.089
+we see the vector parameters. So with the dimensions, the
+
+72
+00:04:26.369 --> 00:04:28.989
+384 as is defined by the encoder
+
+73
+00:04:30.640 --> 00:04:33.500
+and we're going to ignore now the other parameters.
+
+74
+00:04:33.510 --> 00:04:37.450
+But for now, we are ready to do the retrieval.
+
+75
+00:04:37.549 --> 00:04:41.869
+So here is our user prompt, suggest an amazing Malbec
+
+76
+00:04:42.429 --> 00:04:44.140
+wine from Argentina.
+
+77
+00:04:45.750 --> 00:04:49.820
+So the first step we need to do, we can take this text and we need to encode it.
+
+78
+00:04:49.829 --> 00:04:51.309
+And now we have a vector
+
+79
+00:04:51.450 --> 00:04:55.399
+and this vector can be matched and searched
+
+80
+00:04:55.410 --> 00:04:58.929
+to the index that we just created here
+
+81
+00:05:02.200 --> 00:05:05.140
+and we can just ask the
+
+82
+00:05:05.260 --> 00:05:05.510
+Qdrant
+
+83
+00:05:05.769 --> 00:05:08.239
+client. Please search this collection.
+
+84
+00:05:08.380 --> 00:05:09.709
+with this vector.
+
+85
+00:05:09.720 --> 00:05:13.929
+Please give me the top three documents that you found. Here is
+
+86
+00:05:13.940 --> 00:05:17.660
+some code to make it a bit easier to us to see the
+
+87
+00:05:17.829 --> 00:05:18.730
+records.
+
+88
+00:05:18.739 --> 00:05:23.510
+So here are the records, the name, the region, ratings, notes. again,
+
+89
+00:05:23.519 --> 00:05:25.010
+it's a longer text.
+
+90
+00:05:25.019 --> 00:05:28.290
+So we, so we trim it to show it in this diagram
+
+91
+00:05:28.660 --> 00:05:32.519
+and the score of the match that is how much the
+
+92
+00:05:32.649 --> 00:05:38.959
+vector of the query is similar to the vector of the record or the notes.
+
+93
+00:05:39.440 --> 00:05:43.739
+So these are the top three that we found. So this was the retrieval part.
+
+94
+00:05:43.750 --> 00:05:47.279
+The augmentation is quite simple. We're going to take the documents
+
+95
+00:05:47.459 --> 00:05:49.750
+and put them as part of the prompt.
+
+96
+00:05:49.910 --> 00:05:51.739
+But before we do that,
+
+97
+00:05:51.920 --> 00:05:55.609
+let's try to take the generative model, the LLM
+
+98
+00:05:55.880 --> 00:05:56.950
+from OpenAI
+
+99
+00:05:57.279 --> 00:06:02.510
+and ask it the same query of the question without our retrieval code.
+
+100
+00:06:02.730 --> 00:06:05.369
+So now it's the same prompt. "You are a chatbot, a
+
+101
+00:06:05.510 --> 00:06:06.600
+wine specialist.
+
+102
+00:06:06.609 --> 00:06:11.079
+Your priority is to help guide users in selecting amazing wines" and so on.
+
+103
+00:06:11.320 --> 00:06:16.600
+Quite simple, "please recommend me a good wine based on the query of the user."
+
+104
+00:06:16.779 --> 00:06:18.980
+the same Malbec from Argentina.
+
+105
+00:06:19.839 --> 00:06:21.299
+We're going call the LMM
+
+106
+00:06:21.829 --> 00:06:25.299
+and we got at the reply. The reply looks ok. Again, "the Luca 
+
+108
+00:06:25.679 --> 00:06:30.440
+Malbec from this valley in Argentina is a good selection.
+
+109
+00:06:30.769 --> 00:06:35.140
+But maybe I don't have it in my inventory.
+
+110
+00:06:35.149 --> 00:06:39.519
+Probably there are new wines since the model was trained and so on.
+
+111
+00:06:39.700 --> 00:06:43.420
+So we want to get better results that
+
+112
+00:06:43.429 --> 00:06:46.470
+match our business requirement using the retrieval results.
+
+113
+00:06:46.480 --> 00:06:46.730
+So
+
+114
+00:06:46.980 --> 00:06:51.970
+what we're going to do is we're going to create a search results as a list
+
+115
+00:06:52.119 --> 00:06:57.619
+and we're going to add it as the content to the query. So it's the same prompt.
+
+116
+00:06:57.950 --> 00:07:02.850
+"You are a wine specialist, your priority is to to find ... selecting the amazing wines."
+
+117
+00:07:03.049 --> 00:07:04.929
+The user's prompt, and
+
+118
+00:07:05.260 --> 00:07:08.029
+the search result, the retrieval results.
+
+119
+00:07:08.250 --> 00:07:09.950
+And we can call it.
+
+120
+00:07:10.130 --> 00:07:14.920
+And when we see now we're going to see that the recommendation is on the Cetena
+
+121
+00:07:15.339 --> 00:07:15.649
+Zapata
+
+122
+00:07:16.140 --> 00:07:17.510
+Argentino vineyard,
+
+123
+00:07:17.769 --> 00:07:21.609
+which is if you remember from our table
+
+124
+00:07:21.940 --> 00:07:27.220
+is the most likely match from our inventory, from our menu.
+
+125
+00:07:27.350 --> 00:07:28.070
+And
+
+126
+00:07:28.880 --> 00:07:34.250
+the recommendation is also good but also matching the needs of our business.
+
+127
+00:07:34.369 --> 00:07:39.910
+So as you can see the simple RAG flow of indexing the documents
+
+128
+00:07:40.130 --> 00:07:41.869
+of doing the search
+
+129
+00:07:42.690 --> 00:07:49.130
+and augmenting the prompt with the results and asking LLM to generate the response
+
+130
+00:07:49.209 --> 00:07:56.149
+gives us a good response that is also aligned with the internal data that we have.
+
+131
+00:07:56.790 --> 00:08:03.019
+So this is the "happy path", a very quick example of building RAG application.
+
+132
+00:08:03.399 --> 00:08:07.500
+And now we'll start diving into the different aspects
+
+133
+00:08:07.510 --> 00:08:11.000
+and see why RAG in demo is one thing.
+
+134
+00:08:11.010 --> 00:08:12.709
+And when we try to use it
+
+135
+00:08:12.820 --> 00:08:20.980
+into a more real life scenarios and productions start to work not as good as we want.
+
+136
+00:08:20.989 --> 00:08:25.769
+And we need to advance our concept and build something a bit more elaborated.

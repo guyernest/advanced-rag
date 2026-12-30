@@ -1,0 +1,15 @@
+# The checkout of the course tooling that holds the `course-pkg` command.
+# Set COURSE_COACH to its folder; the default is a sibling of this repository.
+course_coach := env("COURSE_COACH", justfile_directory() + "/../../course-coach")
+course_pkg := "cargo run -q --manifest-path '" + course_coach + "/Cargo.toml' -p course-package --bin course-pkg --"
+
+default:
+    @just --list
+
+# Check the course structure (not yet its content).
+lint:
+    {{course_pkg}} lint . --skeleton
+
+# Read the book locally (needs mdBook).
+serve:
+    mdbook serve

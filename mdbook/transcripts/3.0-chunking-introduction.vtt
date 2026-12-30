@@ -1,0 +1,273 @@
+WEBVTT
+
+0
+00:00:00.009 --> 00:00:04.110
+Let's talk about the next sensitive point in the RAG application.
+
+1
+00:00:04.320 --> 00:00:07.019
+How you split documents into chunks.
+
+2
+00:00:07.949 --> 00:00:12.899
+If you remember our application includes the indexing part where we have a set of
+
+3
+00:00:12.909 --> 00:00:17.200
+documents that we want to index semantically to allow the retrieval to find them.
+
+4
+00:00:19.670 --> 00:00:22.930
+Here is an example of how we did it in our first simple
+
+5
+00:00:23.170 --> 00:00:24.129
+RAG notebook.
+
+6
+00:00:24.340 --> 00:00:29.729
+You can see that we are going over all the documents and taking the note aspect of it
+
+7
+00:00:30.030 --> 00:00:34.040
+and using that to encode the documents. This is a very simple part.
+
+8
+00:00:34.049 --> 00:00:36.849
+There is no need to chunk the document.
+
+9
+00:00:37.150 --> 00:00:39.970
+The reason for that is because the documents are very simple.
+
+10
+00:00:39.979 --> 00:00:41.729
+Here is an example of our document
+
+11
+00:00:41.880 --> 00:00:46.009
+and we have a short notes part with all the text that we need.
+
+12
+00:00:46.020 --> 00:00:51.060
+But this is not always the case. Sometimes we can have documents like this one.
+
+13
+00:00:51.069 --> 00:00:54.049
+It's a very, very long document with
+
+14
+00:00:54.590 --> 00:01:01.159
+different aspects of it. Like we have diagrams and tables like this one
+
+15
+00:01:01.349 --> 00:01:03.130
+and charts
+
+16
+00:01:03.419 --> 00:01:08.330
+that we need to include. And we saw that we have some diagrams and
+
+17
+00:01:08.589 --> 00:01:13.209
+mathematical equations and so on. So there is a lot of stuff going on here.
+
+18
+00:01:13.220 --> 00:01:16.529
+And we cannot put it just as one chunk into our index.
+
+19
+00:01:16.779 --> 00:01:19.720
+Uh for a few reasons. Let's uh see why.
+
+20
+00:01:20.300 --> 00:01:24.569
+One of them is if you remember from our second notebook where we
+
+21
+00:01:24.580 --> 00:01:29.400
+took a look at the embedding model and we had this transformer.
+
+22
+00:01:29.459 --> 00:01:31.169
+And we can see that in transformer,
+
+23
+00:01:31.180 --> 00:01:35.889
+we have the maximum sequence length to be 256.
+
+24
+00:01:35.900 --> 00:01:38.739
+So if we input into our embedding
+
+25
+00:01:38.860 --> 00:01:42.940
+longer token sequence, the rest will just be ignored.
+
+26
+00:01:43.080 --> 00:01:46.199
+Nevertheless, it's also make a lot of sense that we have a very long document,
+
+27
+00:01:46.900 --> 00:01:50.330
+We cannot squeeze it and encode it into a single vector,
+
+28
+00:01:50.440 --> 00:01:53.309
+because there may be multiple topics in it.
+
+29
+00:01:53.510 --> 00:01:58.459
+Therefore, we want to split the document into semantic chunks.
+
+30
+00:01:58.720 --> 00:02:03.629
+So there are quite a few chunking strategies, where we have our long document,
+
+31
+00:02:03.639 --> 00:02:05.849
+multiple pages, multiple paragraphs
+
+32
+00:02:05.959 --> 00:02:08.669
+and we want to split them into chunks.
+
+33
+00:02:08.679 --> 00:02:11.949
+So this is an example of how we can split this document.
+
+34
+00:02:12.130 --> 00:02:17.720
+We can do that by characters or by tokens, a few sentences,
+
+35
+00:02:17.729 --> 00:02:20.559
+few paragraphs or semantic. Semantic will be the
+
+36
+00:02:20.570 --> 00:02:23.740
+part that we'll practice in our next notebook.
+
+37
+00:02:24.020 --> 00:02:24.679
+But before that,
+
+38
+00:02:24.690 --> 00:02:27.589
+let's look at this nice visualization that give us
+
+39
+00:02:27.600 --> 00:02:30.679
+a sense of what might happen to our documents.
+
+40
+00:02:30.690 --> 00:02:32.440
+This chuck visualization
+
+41
+00:02:32.570 --> 00:02:37.199
+as this long text you can play with it yourself in the link below,
+
+42
+00:02:37.210 --> 00:02:38.649
+you can put your text there,
+
+43
+00:02:39.070 --> 00:02:44.399
+but then you can have a few options. So one is how long is a chunk?
+
+44
+00:02:44.410 --> 00:02:48.529
+And here we're talking about a number of characters. So we have 100 characters
+
+45
+00:02:48.729 --> 00:02:52.050
+and you can see the document is split into chunks.
+
+46
+00:02:52.059 --> 00:02:54.679
+Sometimes it's in the middle of the word,
+
+47
+00:02:54.690 --> 00:02:56.710
+in the middle of a sentence in the middle of a paragraph.
+
+48
+00:02:56.720 --> 00:02:58.460
+Doesn't look that good. But, nevertheless,
+
+49
+00:02:58.669 --> 00:03:02.210
+this is a strategy we can use, we can increase the size,
+
+50
+00:03:02.220 --> 00:03:05.160
+we can have 300 characters
+
+51
+00:03:05.309 --> 00:03:07.050
+and now it looks a bit better.
+
+52
+00:03:07.059 --> 00:03:11.419
+But still we have some words that cut in the middle, sentences and so on,
+
+53
+00:03:11.630 --> 00:03:14.149
+we can change the strategy to something a
+
+54
+00:03:14.270 --> 00:03:18.339
+bit more intelligent. Here we are using the recursive character.
+
+55
+00:03:18.470 --> 00:03:22.779
+So we are going from top to bottom splitting into
+
+56
+00:03:22.789 --> 00:03:27.399
+paragraph sentences and then try to find the best split. Here,
+
+57
+00:03:27.410 --> 00:03:31.889
+You can see the, the first paragraph is one chunk. The second one is almost one chunk.
+
+58
+00:03:31.899 --> 00:03:36.020
+There is a small reminder. The third one is uh divided into two chunks.
+
+59
+00:03:36.199 --> 00:03:38.759
+We can do it even larger.
+
+60
+00:03:39.050 --> 00:03:41.929
+Therefore, we might get something which is even nicer.
+
+61
+00:03:41.940 --> 00:03:46.300
+So now we have 470 characters, those two paragraphs are one chunk,
+
+62
+00:03:46.309 --> 00:03:48.389
+second chunk, third chunk, and so on.
+
+63
+00:03:48.399 --> 00:03:52.039
+So this is a nice visualization to give us a hint how we can
+
+64
+00:03:52.220 --> 00:03:57.649
+split documents into a different chunks based on some parameter.
+
+65
+00:03:57.750 --> 00:04:02.050
+Now, let's see an example of how to use semantic chunking,
+
+66
+00:04:02.059 --> 00:04:06.539
+which has the potential to be the most accurate one as we do
+
+67
+00:04:06.550 --> 00:04:09.929
+the retrieval based on the semantic of each one of those chunks.

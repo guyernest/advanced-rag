@@ -1,0 +1,22 @@
+id = "0.0-introduction"
+title = "Mastering LLM  Advanced RAG Course Introduction"
+notes = "src/0.0-introduction.md"
+transcript = "transcripts/0.0-introduction.vtt"
+
+[video]
+youtube = "-lqr55x6oQY"
+duration_s = 367
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 183
+summary = ""
+
+[[segments]]
+id = "s2"
+title = "Part 2"
+start_s = 183
+end_s = 367
+summary = ""

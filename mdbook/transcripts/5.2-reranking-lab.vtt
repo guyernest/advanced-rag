@@ -1,0 +1,273 @@
+WEBVTT
+
+0
+00:00:00.009 --> 00:00:02.630
+We saw in the previous Hybrid search notebook that
+
+1
+00:00:02.640 --> 00:00:05.409
+we can calculate as part of the augmentation step,
+
+2
+00:00:05.420 --> 00:00:09.069
+some weighted score that will merge the documents that come
+
+3
+00:00:09.079 --> 00:00:11.890
+from the dense vector and from the sparse vector.
+
+4
+00:00:11.899 --> 00:00:15.539
+And now we're going to see that maybe we can even use an LLM for that.
+
+5
+00:00:15.699 --> 00:00:17.309
+So we're not going to use a regular LLM.
+
+6
+00:00:17.389 --> 00:00:22.290
+We're going to use an LLM that was trained to score documents and queries.
+
+7
+00:00:22.299 --> 00:00:24.270
+This is called re-ranking.
+
+8
+00:00:24.389 --> 00:00:30.264
+So here is our next notebook on re-ranking. The idea of the model is very simple.
+
+9
+00:00:30.274 --> 00:00:31.995
+We have two inputs,
+
+10
+00:00:32.005 --> 00:00:34.994
+one the query, and one the document and we're
+
+11
+00:00:35.005 --> 00:00:37.705
+going to put it through transformer, and the output
+
+12
+00:00:37.715 --> 00:00:40.064
+will be a classifier that will say how much
+
+13
+00:00:40.075 --> 00:00:43.685
+the two inputs are similar in their semantic meaning.
+
+14
+00:00:43.724 --> 00:00:46.165
+And let's go and see how it works.
+
+15
+00:00:46.444 --> 00:00:50.744
+So we're going to do the usual visual improvements. So we can understand the outputs
+
+16
+00:00:51.119 --> 00:00:56.220
+more easily. And we're going to load a model from the Hugging-Face hub.
+
+17
+00:00:56.250 --> 00:00:59.000
+And this one is a model that is a cross
+
+18
+00:00:59.009 --> 00:01:02.299
+encoder that knows how to take those two inputs together.
+
+19
+00:01:02.310 --> 00:01:04.300
+If we print the model,
+
+20
+00:01:04.309 --> 00:01:07.419
+we see the familiar embedding step that we
+
+21
+00:01:07.430 --> 00:01:09.629
+saw before, the word embedding, position
+
+22
+00:01:09.639 --> 00:01:10.949
+embedding, and token type embedding.
+
+23
+00:01:10.959 --> 00:01:11.419
+Everything
+
+24
+00:01:11.660 --> 00:01:13.879
+looks very similar to what we saw before.
+
+25
+00:01:13.959 --> 00:01:16.120
+But when we scroll down to the end,
+
+26
+00:01:16.129 --> 00:01:20.339
+we can see that the last layer and the output layer is different,
+
+27
+00:01:20.349 --> 00:01:23.949
+it's called the classifier and it outputs only a single number.
+
+28
+00:01:23.959 --> 00:01:27.279
+So the overall transformer will calculate the same process,
+
+29
+00:01:27.290 --> 00:01:30.959
+the same transform that we saw including embedding and attention,
+
+30
+00:01:30.970 --> 00:01:32.199
+self attention and everything.
+
+31
+00:01:32.449 --> 00:01:36.199
+But output will be the similarity number between those two inputs.
+
+32
+00:01:36.209 --> 00:01:37.339
+Now we have this model,
+
+33
+00:01:37.349 --> 00:01:39.790
+let's go and use that. We're going to
+
+34
+00:01:39.800 --> 00:01:43.209
+load the results from the previous Hybrid search.
+
+35
+00:01:43.220 --> 00:01:46.290
+So we have all the dense results and the sparse results and
+
+36
+00:01:46.300 --> 00:01:49.870
+we're going to load them to have one long list of documents.
+
+37
+00:01:49.959 --> 00:01:54.440
+We don't care about the scores that we had from the sparse or
+
+38
+00:01:54.449 --> 00:01:58.709
+the dense index, because now we're going to create a better score using our
+
+39
+00:01:59.010 --> 00:02:02.069
+LLM model, the cross encoder. This is the query that we used.
+
+40
+00:02:02.080 --> 00:02:03.739
+"What is the context size of Mixtral?"
+
+41
+00:02:04.550 --> 00:02:07.260
+And we're going to generate pairs.
+
+42
+00:02:07.269 --> 00:02:11.020
+The pairs are the query and the text of the documents for each
+
+43
+00:02:11.029 --> 00:02:14.020
+one of the documents that we have from the Hybrid search results.
+
+44
+00:02:14.369 --> 00:02:15.710
+And then we're going to call the cross
+
+45
+00:02:15.720 --> 00:02:18.919
+encoder and create a prediction regarding the score.
+
+46
+00:02:20.220 --> 00:02:21.940
+It's a very quick process.
+
+47
+00:02:21.949 --> 00:02:24.960
+As you can see the model is running here locally,
+
+48
+00:02:24.970 --> 00:02:26.940
+there is no latency to call endpoints.
+
+49
+00:02:26.949 --> 00:02:30.300
+So the overall experience in terms of latency will be good.
+
+50
+00:02:30.309 --> 00:02:32.720
+And then once we have those outputs, the scores,
+
+51
+00:02:32.729 --> 00:02:35.160
+we can see that they match with the first document
+
+52
+00:02:35.270 --> 00:02:37.190
+is 5.0,
+
+53
+00:02:37.199 --> 00:02:42.490
+The second is 3.3 then the third is 7.1 and so on, some of them are negative,
+
+54
+00:02:42.500 --> 00:02:43.899
+so poor similarity.
+
+55
+00:02:43.910 --> 00:02:46.130
+And now we can go and ask for the model.
+
+56
+00:02:46.139 --> 00:02:50.229
+"Please give me the top three documents with a higher score"
+
+57
+00:02:51.660 --> 00:02:53.800
+and we can print them nicely in this table.
+
+58
+00:02:53.809 --> 00:02:59.520
+So this is the first chunk document with ID 2, the score 7.1 that we saw, then 15,
+
+59
+00:02:59.529 --> 00:03:03.529
+then 4, still positive and a high scores.
+
+60
+00:03:03.800 --> 00:03:08.809
+And now we can do the usual, let's take those top search results
+
+61
+00:03:08.940 --> 00:03:10.070
+after the re-ranking
+
+62
+00:03:10.375 --> 00:03:10.865
+and call
+
+63
+00:03:11.035 --> 00:03:14.235
+the OpenAI GPT 3.5 for generation
+
+64
+00:03:14.404 --> 00:03:17.164
+and get the reply from the model.
+
+65
+00:03:17.175 --> 00:03:20.895
+This time, the reply should be better because the set of documents
+
+66
+00:03:21.054 --> 00:03:26.164
+that we gave the generation model is better. It's more similar to the queries.
+
+67
+00:03:26.175 --> 00:03:28.945
+And therefore it should be more aligned with the user query.

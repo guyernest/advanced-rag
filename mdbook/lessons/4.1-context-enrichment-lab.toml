@@ -1,0 +1,22 @@
+id = "4.1-context-enrichment-lab"
+title = "Context enrichment of document chunks - hands-on lab"
+notes = "src/4.1-context-enrichment-lab.md"
+transcript = "transcripts/4.1-context-enrichment-lab.vtt"
+
+[video]
+youtube = "DfakCc7JhBw"
+duration_s = 291
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 139
+summary = ""
+
+[[segments]]
+id = "s2"
+title = "Part 2"
+start_s = 139
+end_s = 291
+summary = ""

@@ -1,0 +1,15 @@
+id = "6.0-multimodal-introduction"
+title = "Introduction to multimodal RAG system"
+notes = "src/6.0-multimodal-introduction.md"
+transcript = "transcripts/6.0-multimodal-introduction.vtt"
+
+[video]
+youtube = "Sbx8tcGvpbo"
+duration_s = 214
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 214
+summary = ""

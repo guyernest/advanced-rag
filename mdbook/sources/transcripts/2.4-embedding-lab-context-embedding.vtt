@@ -1,0 +1,441 @@
+WEBVTT
+
+0
+00:00:02.019 --> 00:00:02.970
+So, so far,
+
+1
+00:00:02.980 --> 00:00:04.750
+the improvement that we did when using the
+
+2
+00:00:04.760 --> 00:00:07.929
+open source was to understand better how it works.
+
+3
+00:00:08.109 --> 00:00:11.409
+To save on the speed, latency of calling the endpoint, and saving
+
+4
+00:00:11.460 --> 00:00:14.470
+on the cost, but also reducing the size of the vectors.
+
+5
+00:00:14.479 --> 00:00:19.680
+So now we have a 384 compared to five times the size, ff you're using the OpenAI,
+
+6
+00:00:20.129 --> 00:00:22.889
+sometimes bigger is better, sometimes smaller is better.
+
+7
+00:00:23.040 --> 00:00:26.260
+But anyway, it's not much of an improvement overall.
+
+8
+00:00:26.270 --> 00:00:31.350
+Now let's check another example of a model that improves
+
+9
+00:00:31.360 --> 00:00:35.700
+on the overall embedding accuracy for the retrieval part.
+
+10
+00:00:35.790 --> 00:00:37.744
+So we will use two things here.
+
+11
+00:00:37.755 --> 00:00:42.244
+One is the bi-encoder, that means that we can encode different
+
+12
+00:00:42.255 --> 00:00:47.244
+parts of the data set differently, in this sense, the documents and the queries.
+
+13
+00:00:47.264 --> 00:00:49.444
+The second thing is that it will calculate
+
+14
+00:00:49.455 --> 00:00:53.104
+a contextual embedding based on some sample documents.
+
+15
+00:00:53.115 --> 00:00:54.505
+This is the best improvement
+
+16
+00:00:54.740 --> 00:00:58.900
+over the naive embedding compared to a more
+
+17
+00:00:58.909 --> 00:01:01.360
+complicated fine tuning process that we can do.
+
+18
+00:01:01.369 --> 00:01:03.029
+We're gonna load
+
+19
+00:01:03.139 --> 00:01:05.440
+our transformers from the hub.
+
+20
+00:01:05.680 --> 00:01:11.209
+You can see that we have one transformer for the embedding and one for the tokenizer.
+
+21
+00:01:11.220 --> 00:01:12.180
+They are not the same.
+
+22
+00:01:12.279 --> 00:01:17.089
+But this tokenizer was used to train the data for the transformer and therefore,
+
+23
+00:01:17.099 --> 00:01:18.480
+we can use it here.
+
+24
+00:01:20.419 --> 00:01:24.300
+The model looks different than the model that we saw before.
+
+25
+00:01:24.430 --> 00:01:29.040
+The main differences are the first stage that we have here in the second stage here.
+
+26
+00:01:29.279 --> 00:01:31.680
+But the embedding looks quite the same.
+
+27
+00:01:32.379 --> 00:01:34.440
+Again, the size of the embedding is a bit bigger.
+
+28
+00:01:34.680 --> 00:01:37.319
+The vocabulary is slightly different.
+
+29
+00:01:37.480 --> 00:01:41.650
+There is this part here that does the magic of changing the
+
+30
+00:01:41.660 --> 00:01:46.180
+embedding based of the samples going to minimize the need for fine tuning.
+
+31
+00:01:46.330 --> 00:01:48.720
+But overall, it looks quite the same.
+
+32
+00:01:49.599 --> 00:01:51.269
+We can still see what it does.
+
+33
+00:01:51.370 --> 00:01:54.410
+We can still see the, the dropout and the linear
+
+34
+00:01:54.580 --> 00:01:55.110
+and the
+
+35
+00:01:55.319 --> 00:01:57.089
+normalization and other things that
+
+36
+00:01:57.290 --> 00:02:01.629
+the architects of this model tried to make those improvements.
+
+37
+00:02:02.059 --> 00:02:05.139
+We're going to load a complicated data set.
+
+38
+00:02:05.319 --> 00:02:09.360
+It's more complicated because it's in a different domain.
+
+39
+00:02:09.369 --> 00:02:11.679
+This is a financial opinion mining.
+
+40
+00:02:11.830 --> 00:02:15.339
+The context is financial companies, stocks and so on.
+
+41
+00:02:15.619 --> 00:02:18.800
+And it has two types of documents.
+
+42
+00:02:18.809 --> 00:02:22.449
+One what we call the corpus and the other one is the queries. The queries are
+
+43
+00:02:22.710 --> 00:02:26.520
+the prompt that people did to find relevant documents
+
+44
+00:02:26.699 --> 00:02:30.339
+because one is larger than the other and the documents are usually larger.
+
+45
+00:02:30.600 --> 00:02:33.880
+It makes sense to encode them differently.
+
+46
+00:02:35.429 --> 00:02:39.449
+We have here the 1st 100 characters from each one of the documents.
+
+47
+00:02:39.460 --> 00:02:41.410
+the sample of about 10 of them
+
+48
+00:02:42.270 --> 00:02:44.210
+and these are the queries,
+
+49
+00:02:44.600 --> 00:02:47.330
+as you remember, they are different format because they are shorter,
+
+50
+00:02:48.130 --> 00:02:50.619
+but still they might be more
+
+51
+00:02:51.009 --> 00:02:53.990
+than 100 characters. So we cut them as well, but here, none of them was trimmed.
+
+52
+00:02:55.630 --> 00:02:57.169
+So these are the context that we have.
+
+53
+00:02:57.179 --> 00:03:00.729
+So the first stage in our improvement of the embedding
+
+54
+00:03:00.899 --> 00:03:06.320
+is to select a sample. So we're gonna have this prefix for each one of those types.
+
+55
+00:03:06.330 --> 00:03:08.460
+And we're going to select a sample the size
+
+56
+00:03:08.470 --> 00:03:12.690
+of 512 documents out of the more than 50,000.
+
+57
+00:03:13.100 --> 00:03:16.929
+And we use that to improve the embedding in the context of our documents.
+
+58
+00:03:19.830 --> 00:03:25.740
+So we will put all those documents into our GPU or any other Torch device.
+
+59
+00:03:25.750 --> 00:03:29.050
+This is where the deep learning processes will run more efficiently
+
+60
+00:03:29.899 --> 00:03:33.100
+and we will go over the 512 documents in batch size
+
+61
+00:03:33.110 --> 00:03:36.270
+of 32 and it will take us a couple of minutes.
+
+62
+00:03:36.380 --> 00:03:38.399
+You know, we have this kind of a 16
+
+63
+00:03:38.610 --> 00:03:46.320
+batches of 32 to go over all the documents and calculate the embedding of this batch.
+
+64
+00:03:46.330 --> 00:03:52.029
+As we do that, we are modifying the embedding to fit the documents that we feed it.
+
+65
+00:03:52.320 --> 00:03:55.339
+This way it takes a bit of a time. We will wait for it to end.
+
+66
+00:03:58.399 --> 00:04:03.690
+When it's over. After about two minutes, we have a data set embedding.
+
+67
+00:04:03.699 --> 00:04:07.119
+The 512 sample documents were calculated
+
+68
+00:04:07.419 --> 00:04:10.449
+into a new embedding that now we can use it in
+
+69
+00:04:10.460 --> 00:04:14.479
+our step two to embed the rest of the documents.
+
+70
+00:04:14.789 --> 00:04:18.170
+Here, we are not going load the documents. We're gonna select a few of them.
+
+71
+00:04:18.178 --> 00:04:20.250
+We're selecting 16 documents and 16 queries.
+
+72
+00:04:20.260 --> 00:04:23.820
+Each one of them will encode before we load it into
+
+73
+00:04:23.829 --> 00:04:27.950
+the vector database using the second step of our model.
+
+74
+00:04:27.959 --> 00:04:28.390
+So
+
+75
+00:04:28.829 --> 00:04:30.929
+here we are calling the second stage.
+
+76
+00:04:30.940 --> 00:04:35.320
+We are giving it documents tokens that we calculated here.
+
+77
+00:04:35.459 --> 00:04:38.329
+And we also passed it as the data set embedding that we
+
+78
+00:04:38.549 --> 00:04:42.369
+calculated in the previous stage. In stage one.
+
+79
+00:04:45.529 --> 00:04:47.450
+At the end of it, we have doc
+
+80
+00:04:47.649 --> 00:04:50.010
+embedding, we can do the same to the queries.
+
+81
+00:04:50.019 --> 00:04:53.440
+So which one of the queries will be encoded the same way.
+
+82
+00:04:53.450 --> 00:04:56.160
+So we have the query tokens and we passed the data
+
+83
+00:04:56.480 --> 00:04:59.440
+set embedding to calculated in the first stage.
+
+84
+00:04:59.570 --> 00:05:01.149
+And now we have the query embedding.
+
+85
+00:05:01.160 --> 00:05:02.470
+So now we can compare,
+
+86
+00:05:02.480 --> 00:05:06.570
+what improvement did we get from this first stage where
+
+87
+00:05:06.579 --> 00:05:10.140
+we adapted the embedding to the context of the document,
+
+88
+00:05:10.345 --> 00:05:10.505
+we
+
+89
+00:05:10.665 --> 00:05:15.804
+will calculate the embedding of the same documents using the previous model,
+
+90
+00:05:15.815 --> 00:05:21.095
+the general model without the context, we do the same for the queries.
+
+91
+00:05:21.105 --> 00:05:25.015
+So now we have the query basic embedding and the doc basic embedding.
+
+92
+00:05:25.135 --> 00:05:27.045
+And we will create a heat map that
+
+93
+00:05:27.054 --> 00:05:30.204
+compares the doc embedding with the query embedding.
+
+94
+00:05:30.255 --> 00:05:32.015
+And we have another heat map of the
+
+95
+00:05:32.024 --> 00:05:34.964
+doc basic embedding and the query basic embedding.
+
+96
+00:05:35.279 --> 00:05:39.700
+What we expect is to have some improvement in the fit. This is the basic model.
+
+97
+00:05:39.709 --> 00:05:43.410
+You can see that most of the documented queries have a very
+
+98
+00:05:43.420 --> 00:05:47.660
+low similarity and most of it is blue except this maybe
+
+99
+00:05:47.769 --> 00:05:49.059
+area and a few others.
+
+100
+00:05:49.429 --> 00:05:51.579
+While after the improved model,
+
+101
+00:05:51.589 --> 00:05:53.570
+we can see that many of the queries
+
+102
+00:05:53.579 --> 00:05:55.500
+and the documents have a much better similarities.
+
+103
+00:05:55.510 --> 00:05:58.209
+Again, this area is still very yellow. So
+
+104
+00:05:58.450 --> 00:06:01.959
+we didn't change much here, but we did have better results,
+
+105
+00:06:01.970 --> 00:06:07.549
+where many of the documents and queries are above 0.5 even 0.6.
+
+106
+00:06:07.559 --> 00:06:12.609
+We shift the embedding to the area of the documents and the queries.
+
+107
+00:06:12.619 --> 00:06:13.410
+Therefore, the retrieval
+
+108
+00:06:13.519 --> 00:06:16.690
+part using the embedding similarities between queries
+
+109
+00:06:16.700 --> 00:06:18.470
+and documents will be much higher.

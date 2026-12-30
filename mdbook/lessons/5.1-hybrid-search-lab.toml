@@ -1,0 +1,22 @@
+id = "5.1-hybrid-search-lab"
+title = "Hybrid Search hands-on lab"
+notes = "src/5.1-hybrid-search-lab.md"
+transcript = "transcripts/5.1-hybrid-search-lab.vtt"
+
+[video]
+youtube = "jMHh5u60DaI"
+duration_s = 436
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 217
+summary = ""
+
+[[segments]]
+id = "s2"
+title = "Part 2"
+start_s = 217
+end_s = 436
+summary = ""

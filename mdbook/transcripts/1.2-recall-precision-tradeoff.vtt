@@ -1,0 +1,345 @@
+WEBVTT
+
+0
+00:00:00.430 --> 00:00:04.449
+Let's understand the main issues that we have with the basic RAG
+
+1
+00:00:04.579 --> 00:00:06.090
+flow that we just saw.
+
+2
+00:00:06.940 --> 00:00:11.689
+We saw that if we send to the generation model,
+
+3
+00:00:11.880 --> 00:00:15.979
+the request without any documents retrieved, we still get an answer.
+
+4
+00:00:15.989 --> 00:00:18.920
+But this answer is generic and not what we need.
+
+5
+00:00:19.149 --> 00:00:24.520
+So overall, we need to make sure that the retrieval part is working well that we,
+
+6
+00:00:24.530 --> 00:00:25.920
+that we retrieved
+
+7
+00:00:26.280 --> 00:00:30.959
+all the relevant documents to generate the correct answer for our user.
+
+8
+00:00:31.100 --> 00:00:34.435
+So the most sensitive part is the retrieval.
+
+9
+00:00:34.444 --> 00:00:36.974
+Let's try to understand what do we mean by
+
+10
+00:00:37.104 --> 00:00:42.095
+retrieval, and the concept of recall and precision.
+
+11
+00:00:42.104 --> 00:00:46.375
+These are common terms in machine learning and artificial intelligence.
+
+12
+00:00:46.674 --> 00:00:49.575
+And we need to understand what we mean here.
+
+13
+00:00:49.584 --> 00:00:52.584
+This diagram may look overwhelming at the beginning,
+
+14
+00:00:52.595 --> 00:00:56.134
+but we will go over that to understand those concepts correctly.
+
+15
+00:00:56.439 --> 00:01:00.659
+So we have our knowledge base. Knowledge base contains all the documents,
+
+16
+00:01:00.669 --> 00:01:02.340
+hundreds, thousands of documents
+
+17
+00:01:02.560 --> 00:01:04.440
+that we have in the knowledge base.
+
+18
+00:01:04.620 --> 00:01:06.889
+And when the user asks us the question,
+
+19
+00:01:06.980 --> 00:01:12.860
+we have a set of relevant documents that we want to retrieve to answer this question.
+
+20
+00:01:13.620 --> 00:01:16.400
+It's not zero and one we have
+
+21
+00:01:16.410 --> 00:01:20.370
+more relevant documents and maybe slightly less relevant.
+
+22
+00:01:20.510 --> 00:01:25.239
+But overall, those are the documents that we want our system to retrieve.
+
+23
+00:01:25.610 --> 00:01:29.800
+On the other hand, we have a set of documents the system actually retrieved.
+
+24
+00:01:30.239 --> 00:01:32.360
+There is some overlap between those
+
+25
+00:01:32.370 --> 00:01:35.599
+retrieved documents and relevant documents
+
+26
+00:01:35.739 --> 00:01:38.559
+which are the relevant and retrieved documents.
+
+27
+00:01:38.730 --> 00:01:41.769
+And this is what we call the recall and precision.
+
+28
+00:01:41.910 --> 00:01:43.800
+So let's try to understand what you mean by
+
+29
+00:01:43.919 --> 00:01:46.860
+recall. Recall is
+
+30
+00:01:47.379 --> 00:01:51.559
+how many of the relevant documents did we retrieve?
+
+31
+00:01:51.569 --> 00:01:56.400
+And that is if there are 10 relevant documents and we retrieved five of them,
+
+32
+00:01:56.410 --> 00:01:59.199
+we have a 50% recall.
+
+33
+00:02:00.080 --> 00:02:01.989
+And the precision
+
+34
+00:02:02.199 --> 00:02:02.779
+is
+
+35
+00:02:03.000 --> 00:02:04.250
+seemed to be similar.
+
+36
+00:02:04.260 --> 00:02:07.110
+But it's on the other end: of how
+
+37
+00:02:07.120 --> 00:02:11.949
+many of the documents that we retrieved are relevant.
+
+38
+00:02:11.960 --> 00:02:16.550
+It is if we retrieved 10 documents and five of them are relevant,
+
+39
+00:02:16.559 --> 00:02:18.949
+it means that we have a 50% precision.
+
+40
+00:02:19.520 --> 00:02:25.100
+So if we put this kind of diagram of the use case that we might have,
+
+41
+00:02:25.279 --> 00:02:31.320
+so we might have low recall, or high recall, or low precision, and high position, we
+
+42
+00:02:31.479 --> 00:02:35.869
+will ignore the the very bad, low and low, low recall and low position.
+
+43
+00:02:35.880 --> 00:02:37.380
+This is usually not happening.
+
+44
+00:02:37.600 --> 00:02:39.000
+And of course, we can
+
+45
+00:02:39.179 --> 00:02:41.149
+let's say ignore for now, of course,
+
+46
+00:02:41.169 --> 00:02:43.779
+we want to get to the point where all the relevant documents
+
+47
+00:02:43.979 --> 00:02:45.279
+are retrieved,
+
+48
+00:02:45.619 --> 00:02:48.309
+but most of the times we will have this kind of a
+
+49
+00:02:48.320 --> 00:02:54.360
+trade off between the improving the recall or improving the precision.
+
+50
+00:02:54.570 --> 00:02:58.220
+That is if you want to have a perfect recall, it's very simple.
+
+51
+00:02:58.229 --> 00:03:00.199
+We can just retrieve all the documents
+
+52
+00:03:00.529 --> 00:03:05.500
+in the knowledge base. Therefore, we will retrieve all the relevant documents.
+
+53
+00:03:05.509 --> 00:03:06.630
+Maybe we'll have a very,
+
+54
+00:03:06.639 --> 00:03:11.639
+very poor position because only 1% of the documents are actually relevant.
+
+55
+00:03:11.889 --> 00:03:13.860
+But we get a perfect recall.
+
+56
+00:03:13.869 --> 00:03:14.830
+On the other hand,
+
+57
+00:03:14.839 --> 00:03:20.050
+we can only retrieve one document that we are absolutely sure it's relevant.
+
+58
+00:03:20.210 --> 00:03:23.070
+And we'll get a perfect precision.
+
+59
+00:03:23.080 --> 00:03:23.630
+Of course,
+
+60
+00:03:23.639 --> 00:03:26.440
+it will hurt our recall because maybe there are
+
+61
+00:03:26.449 --> 00:03:29.330
+10 other documents which are slightly less relevant,
+
+62
+00:03:29.490 --> 00:03:32.324
+but they are still relevant which we missed.
+
+63
+00:03:32.335 --> 00:03:35.285
+And therefore our recall score will be lower.
+
+64
+00:03:35.464 --> 00:03:39.205
+So there is this kind of a trade off. If you want to improve one, we're going to
+
+65
+00:03:39.315 --> 00:03:41.464
+hurt the other and the other way around.
+
+66
+00:03:41.475 --> 00:03:46.595
+But this is a important concept that we think about setting our threshold.
+
+67
+00:03:46.604 --> 00:03:48.524
+That is what is the minimal
+
+68
+00:03:48.910 --> 00:03:51.839
+proximity that we want to retrieve documents,
+
+69
+00:03:51.850 --> 00:03:53.729
+number of documents we want to retrieve.
+
+70
+00:03:53.779 --> 00:03:57.940
+So these numbers will affect the balance between the recall and precision.
+
+71
+00:03:58.029 --> 00:03:58.539
+Of course,
+
+72
+00:03:58.550 --> 00:04:01.440
+all the time we will try to improve and get to the
+
+73
+00:04:01.449 --> 00:04:04.350
+point where we are here that we have high and high,
+
+74
+00:04:04.360 --> 00:04:05.619
+high recall hard precision.
+
+75
+00:04:06.679 --> 00:04:10.479
+But many times we need to live with the low precision which means
+
+76
+00:04:10.490 --> 00:04:16.369
+that the answers will have general or mixed replies.
+
+77
+00:04:16.380 --> 00:04:20.500
+because of the non relevant documents that we retrieved
+
+78
+00:04:20.730 --> 00:04:25.440
+On the other end, if we have low recall, we will get only partial replies
+
+79
+00:04:25.619 --> 00:04:28.100
+since some of the relevant documents are missing
+
+80
+00:04:28.359 --> 00:04:31.100
+when they are sent to the generation part.
+
+81
+00:04:31.109 --> 00:04:34.980
+So overall, we need to understand that this kind of a trade off,
+
+82
+00:04:34.989 --> 00:04:38.549
+we need to be careful when we are setting those
+
+83
+00:04:38.690 --> 00:04:41.739
+thresholds or max number of documents.
+
+84
+00:04:41.760 --> 00:04:46.149
+And we always need to think how can we improve this retrieval part,
+
+85
+00:04:46.160 --> 00:04:49.609
+which is the core of our RAG application.

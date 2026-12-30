@@ -1,0 +1,529 @@
+WEBVTT
+
+0
+00:00:00.009 --> 00:00:02.750
+Here is our notebook about Hybrid search.
+
+1
+00:00:03.000 --> 00:00:06.539
+Let's go over it and see how do we build it. How do we use it.
+
+2
+00:00:07.210 --> 00:00:11.569
+We have the usual visual improvements and the warning suppression.
+
+3
+00:00:11.840 --> 00:00:14.770
+Let's start with the actual sparse index here.
+
+4
+00:00:14.779 --> 00:00:17.809
+We're gonna use a library called BM25S.
+
+5
+00:00:17.819 --> 00:00:21.069
+It's a Python implementation of the BM25 algorithm.
+
+6
+00:00:21.280 --> 00:00:24.069
+We're going to build both the tokenizer. We're going use the stemmer.
+
+7
+00:00:24.079 --> 00:00:25.909
+We're going to talk about it in a second.
+
+8
+00:00:26.500 --> 00:00:28.950
+We load those Python libraries and we're going to load
+
+9
+00:00:28.959 --> 00:00:31.649
+the chunks of the documents from the AI archive,
+
+10
+00:00:31.659 --> 00:00:35.159
+that we used before after they were already chunked,
+
+11
+00:00:35.169 --> 00:00:38.439
+using semantic chunking and the contextual retrieval and all the
+
+12
+00:00:38.689 --> 00:00:40.400
+magic that we did so far.
+
+13
+00:00:41.340 --> 00:00:45.479
+If you want to create a sparse index, we need a tokenizer.
+
+14
+00:00:45.490 --> 00:00:47.209
+This tokenizer will be slightly different,
+
+15
+00:00:47.220 --> 00:00:50.259
+than the tokenizer that we had in our embedding, because here we are
+
+16
+00:00:50.270 --> 00:00:53.919
+searching for words that we know that are common in the documents.
+
+17
+00:00:54.270 --> 00:00:58.360
+Therefore, we're going to use a stemmer, stemmer will remove S and
+
+18
+00:00:58.549 --> 00:01:02.720
+ING and a few other prefix or suffix that we have in our language.
+
+19
+00:01:02.729 --> 00:01:06.000
+So we have from multiple words, we can have the same
+
+20
+00:01:06.220 --> 00:01:06.500
+word.
+
+21
+00:01:06.510 --> 00:01:09.000
+And we're going to also use stop words which
+
+22
+00:01:09.010 --> 00:01:11.459
+removes words that we don't care about like,
+
+23
+00:01:11.470 --> 00:01:12.019
+"and", and "is",
+
+24
+00:01:12.410 --> 00:01:13.660
+and "this", and
+
+25
+00:01:13.769 --> 00:01:18.120
+things that we don't want to search on. Let's see those words.
+
+26
+00:01:18.129 --> 00:01:23.959
+So here are the words that are built in, into this library, "A" and "and",
+
+27
+00:01:23.970 --> 00:01:27.669
+and "are", and so on and we can update that and add other words
+
+28
+00:01:27.680 --> 00:01:30.779
+that we know that are in the text and we don't care about.
+
+29
+00:01:31.250 --> 00:01:32.910
+But for now we're going to use it as it is.
+
+30
+00:01:33.620 --> 00:01:37.610
+And now we're going to calculate the tokens from the corpus
+
+31
+00:01:37.739 --> 00:01:38.879
+text that we have.
+
+32
+00:01:38.889 --> 00:01:42.639
+We're going to build the vocabulary and we care mostly about those IDs.
+
+33
+00:01:42.650 --> 00:01:44.809
+We're going to create the index using the
+
+34
+00:01:44.919 --> 00:01:47.639
+BM25 in-memory implementation.
+
+35
+00:01:47.650 --> 00:01:52.230
+Remember that most vector databases also have the sparse vector implementation.
+
+36
+00:01:52.239 --> 00:01:52.470
+So 
+
+37
+00:01:52.580 --> 00:01:57.330
+you don't have to run it in memory. You can put it alongside the dense vectors.
+
+38
+00:01:57.489 --> 00:02:02.680
+and we're going to generate the index based on the corpus. It's a very quick process.
+
+39
+00:02:02.839 --> 00:02:04.559
+We don't have that many documents here.
+
+40
+00:02:04.569 --> 00:02:05.160
+But nevertheless,
+
+41
+00:02:05.169 --> 00:02:08.100
+this is a fast process because the sparse vector are
+
+42
+00:02:08.110 --> 00:02:11.470
+sparse and there are not that many tokens to calculate.
+
+43
+00:02:11.759 --> 00:02:13.509
+So let's see what did we get?
+
+44
+00:02:13.520 --> 00:02:17.639
+So we're going to review the vocabulary from the tokenizer
+
+45
+00:02:17.929 --> 00:02:19.639
+and we'll search one of the words. Again,
+
+46
+00:02:19.649 --> 00:02:24.039
+remember that from our query, we want to know what is the context size in a model
+
+47
+00:02:24.210 --> 00:02:26.649
+and we're going to focus on the token "context"
+
+48
+00:02:26.910 --> 00:02:29.309
+and we're going to search it inside of the vocabulary.
+
+49
+00:02:29.320 --> 00:02:32.610
+And we can see that overall, there are almost 1700 tokens
+
+50
+00:02:32.750 --> 00:02:39.059
+and our token is token 127. Remember that the tokenizer can encode and decode.
+
+51
+00:02:39.070 --> 00:02:43.059
+So we can also decode back from the 127 and get the word "context" again.
+
+52
+00:02:43.070 --> 00:02:44.869
+So this is a two way process.
+
+53
+00:02:45.869 --> 00:02:49.449
+And now let's see how the sparse index looks like.
+
+54
+00:02:49.460 --> 00:02:52.649
+This is an efficient representation of the sparse vectors:
+
+55
+00:02:52.770 --> 00:02:57.309
+an array with all the scores, each token and the documents, and
+
+56
+00:02:57.320 --> 00:03:00.559
+some kind of a mapping between the tokens and the documents.
+
+57
+00:03:01.789 --> 00:03:06.570
+If you want to see exactly how we represent a specific token,
+
+58
+00:03:06.779 --> 00:03:09.139
+we're going to focus our token in the word "context" as we
+
+59
+00:03:09.149 --> 00:03:13.119
+saw before, and we're going to check the indexes inside of this representation
+
+60
+00:03:13.300 --> 00:03:15.570
+and we're going to print it out nicely in a table.
+
+61
+00:03:16.279 --> 00:03:17.740
+Let's see how it looks like.
+
+62
+00:03:17.979 --> 00:03:21.160
+So remember "context" is 127
+
+63
+00:03:21.320 --> 00:03:27.169
+and we can see that it appears in those 10 or so documents, document 0, 2 and so on.
+
+64
+00:03:27.190 --> 00:03:29.880
+The most significant document is a document
+
+65
+00:03:29.889 --> 00:03:32.399
+15 where the score of the word "context" in
+
+66
+00:03:32.410 --> 00:03:37.710
+it is 1.1, but also it appears in 14 in a very close score and so on.
+
+67
+00:03:37.720 --> 00:03:41.779
+So we're going to use those scores. We're going to search for the query.
+
+68
+00:03:43.139 --> 00:03:46.320
+How do we search? Here is a query from the previous notebook.
+
+69
+00:03:46.330 --> 00:03:48.610
+"What is the context size of mixtral?"
+
+70
+00:03:48.729 --> 00:03:51.259
+We know that we have documents that talk about that.
+
+71
+00:03:51.500 --> 00:03:54.119
+We're going to tokenize it with the same sparse tokenizer.
+
+72
+00:03:54.130 --> 00:03:56.639
+Remember that if you want to search the sparse index,
+
+73
+00:03:56.649 --> 00:03:58.479
+you need to use the sparse tokenizer.
+
+74
+00:03:58.649 --> 00:04:03.259
+We are not going to update the vocabulary, because if we have new words in the query,
+
+75
+00:04:03.270 --> 00:04:06.649
+we don't want to update the index, because the words don't appear in the documents.
+
+76
+00:04:07.929 --> 00:04:12.399
+And we got the 127, which we know is the word "context".
+
+77
+00:04:12.440 --> 00:04:16.540
+128 which is probably the word "size" and 15,
+
+78
+00:04:16.548 --> 00:04:18.769
+which is probably the word for "mixtral",
+
+79
+00:04:18.779 --> 00:04:22.619
+the word "of" and "is" were removed as a stop words.
+
+80
+00:04:22.630 --> 00:04:26.670
+If you remember the list that we saw. The word "what" didn't appear in the documents,
+
+81
+00:04:26.679 --> 00:04:28.470
+therefore, it's not in the vocabulary.
+
+82
+00:04:28.540 --> 00:04:31.630
+And because we don't update the vocabulary, it doesn't appear here.
+
+83
+00:04:31.640 --> 00:04:35.100
+So we only have three tokens "context", "size", and "mixtral".
+
+84
+00:04:35.339 --> 00:04:37.829
+and we're going to search it in our index.
+
+85
+00:04:39.440 --> 00:04:41.779
+And as you can see, it's a very, very quick process.
+
+86
+00:04:41.790 --> 00:04:46.500
+The index is small, it's very efficient to search it. We have the top 10 documents.
+
+87
+00:04:46.510 --> 00:04:51.850
+We see that the first document is the document ID 2 then 14, then 1
+
+88
+00:04:51.980 --> 00:04:56.589
+and 15. So we saw those were the documents that were high in the word "context".
+
+89
+00:04:56.600 --> 00:04:58.359
+But we also have the word "size" and "mixtral".
+
+90
+00:04:58.369 --> 00:05:03.200
+So overall from all the query, they have the highest score for the sparse index.
+
+91
+00:05:03.959 --> 00:05:07.109
+To make it into Hybrid, we also need to create a dense index.
+
+92
+00:05:07.119 --> 00:05:11.149
+So let's now do what we did before. We're going use the Qdrant
+
+93
+00:05:11.359 --> 00:05:12.720
+client
+
+94
+00:05:12.899 --> 00:05:13.779
+in memory.
+
+95
+00:05:13.790 --> 00:05:17.230
+We're going to have a dense encoder that will create the vector,
+
+96
+00:05:17.239 --> 00:05:19.940
+the dense vectors of the documents.
+
+97
+00:05:20.279 --> 00:05:25.100
+And we're going to create a collection using the dense encoder and embedding size
+
+98
+00:05:25.429 --> 00:05:29.380
+and we'll upload all the documents, it will take a few seconds,
+
+99
+00:05:29.609 --> 00:05:32.140
+and we have all our documents there.
+
+100
+00:05:32.390 --> 00:05:33.709
+And we're going to search it
+
+101
+00:05:33.809 --> 00:05:37.040
+in a very similar way to the way that we search before the dense index.
+
+102
+00:05:37.049 --> 00:05:38.269
+We have the dense encoder
+
+103
+00:05:38.380 --> 00:05:41.450
+and we search dense index with the dense query
+
+104
+00:05:42.109 --> 00:05:45.970
+and here are the results. So we already saw those documents.
+
+105
+00:05:45.980 --> 00:05:49.149
+There are different documents because this is a semantic search
+
+106
+00:05:49.339 --> 00:05:51.929
+and here we have ID 15 and ID 4.
+
+107
+00:05:51.940 --> 00:05:53.609
+So we can expect the same documents to
+
+108
+00:05:53.619 --> 00:05:55.970
+appear but different orders and different scores.
+
+109
+00:05:56.700 --> 00:06:02.410
+Now, once we have those two results from the dense index and from the sparse index,
+
+110
+00:06:02.420 --> 00:06:03.970
+we can merge the results.
+
+111
+00:06:04.089 --> 00:06:06.640
+And the way to do it is to put all the documents together
+
+112
+00:06:06.859 --> 00:06:09.079
+and to attach the scores,
+
+113
+00:06:09.089 --> 00:06:12.160
+the dense score and the sparse score to each one of the documents.
+
+114
+00:06:12.790 --> 00:06:15.320
+So now we have a list of documents and a list of
+
+115
+00:06:15.329 --> 00:06:19.660
+scores, we can calculate a weighted score from those two scores.
+
+116
+00:06:19.670 --> 00:06:22.769
+And we're going to normalize the scores for each one of them.
+
+117
+00:06:22.779 --> 00:06:26.929
+And then we're going to create some kind of a weighted score with some alpha where
+
+118
+00:06:26.940 --> 00:06:32.785
+we give only 0.2 to the sparse scores and 0.8 to the dense scores.
+
+119
+00:06:32.795 --> 00:06:35.415
+And we'll have a single scores to both of them.
+
+120
+00:06:35.454 --> 00:06:38.255
+Then we can check what are the top documents.
+
+121
+00:06:38.375 --> 00:06:41.214
+So document 15 and 4 and so on with the
+
+122
+00:06:41.225 --> 00:06:44.755
+merged score from those two dense and sparse scores.
+
+123
+00:06:45.290 --> 00:06:48.149
+Now we can take our top documents and do
+
+124
+00:06:48.160 --> 00:06:51.170
+what we did before, and call the generation part using
+
+125
+00:06:51.179 --> 00:06:57.149
+the OpenAI GPT 3.5, and we'll give it the search results from the Hybrid search.
+
+126
+00:06:57.440 --> 00:06:58.769
+And here is the response,
+
+127
+00:06:58.779 --> 00:07:01.570
+we're going to get a good reply based on the improvement
+
+128
+00:07:01.579 --> 00:07:05.149
+in the retrieval that is based on this Hybrid search option.
+
+129
+00:07:06.239 --> 00:07:06.709
+Next,
+
+130
+00:07:06.720 --> 00:07:11.089
+we're going to use those two results in our next notebook where we're
+
+131
+00:07:11.100 --> 00:07:15.420
+going to have a bit more sophisticated merging method using re-ranking.

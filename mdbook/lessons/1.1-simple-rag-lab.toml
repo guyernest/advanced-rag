@@ -1,0 +1,29 @@
+id = "1.1-simple-rag-lab"
+title = "Building a Simple RAG System Hands-on Lab"
+notes = "src/1.1-simple-rag-lab.md"
+transcript = "transcripts/1.1-simple-rag-lab.vtt"
+
+[video]
+youtube = "wRUiSUPqerU"
+duration_s = 507
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 161
+summary = ""
+
+[[segments]]
+id = "s2"
+title = "Part 2"
+start_s = 161
+end_s = 339
+summary = ""
+
+[[segments]]
+id = "s3"
+title = "Part 3"
+start_s = 339
+end_s = 507
+summary = ""

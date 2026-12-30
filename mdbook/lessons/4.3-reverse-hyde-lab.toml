@@ -1,0 +1,22 @@
+id = "4.3-reverse-hyde-lab"
+title = "Reverse HyDE hands-on lab"
+notes = "src/4.3-reverse-hyde-lab.md"
+transcript = "transcripts/4.3-reverse-hyde-lab.vtt"
+
+[video]
+youtube = "Fz3ekOXFvP0"
+duration_s = 270
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 133
+summary = ""
+
+[[segments]]
+id = "s2"
+title = "Part 2"
+start_s = 133
+end_s = 270
+summary = ""

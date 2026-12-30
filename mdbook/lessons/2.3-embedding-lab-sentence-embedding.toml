@@ -1,0 +1,15 @@
+id = "2.3-embedding-lab-sentence-embedding"
+title = "Embedding for RAG hands-on lab - part 3 - sentence embedding"
+notes = "src/2.3-embedding-lab-sentence-embedding.md"
+transcript = "transcripts/2.3-embedding-lab-sentence-embedding.vtt"
+
+[video]
+youtube = "Fd103OlWRbI"
+duration_s = 157
+
+[[segments]]
+id = "s1"
+title = "Part 1"
+start_s = 0
+end_s = 157
+summary = ""
