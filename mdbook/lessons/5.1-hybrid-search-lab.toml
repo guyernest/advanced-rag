@@ -2,6 +2,7 @@ id = "5.1-hybrid-search-lab"
 title = "Hybrid Search hands-on lab"
 notes = "src/5.1-hybrid-search-lab.md"
 transcript = "transcripts/5.1-hybrid-search-lab.vtt"
+draft = true
 
 [video]
 youtube = "jMHh5u60DaI"

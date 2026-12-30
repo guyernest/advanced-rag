@@ -2,6 +2,7 @@ id = "2.1-embedding-lab-tokenization"
 title = "Embedding for RAG hands-on lab - part 1 - tokenization"
 notes = "src/2.1-embedding-lab-tokenization.md"
 transcript = "transcripts/2.1-embedding-lab-tokenization.vtt"
+draft = true
 
 [video]
 youtube = "K4PC1dsCf14"

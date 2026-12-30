@@ -2,6 +2,7 @@ id = "4.2-query-document-misalignment"
 title = "The issue of query-document misalignment in RAG systems"
 notes = "src/4.2-query-document-misalignment.md"
 transcript = "transcripts/4.2-query-document-misalignment.vtt"
+draft = true
 
 [video]
 youtube = "JIcB8iU3qrI"

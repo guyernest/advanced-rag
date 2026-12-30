@@ -4,6 +4,34 @@ language = "en"
 min_items_per_lesson = 8
 min_cards_per_lesson = 3
 
+[[concepts]]
+id = "c.rag-in-production"
+name = "Why RAG projects stall before production"
+
+[[concepts]]
+id = "c.when-to-use-rag"
+name = "Choosing between RAG, prompt engineering and fine-tuning"
+
+[[concepts]]
+id = "c.rag-flow"
+name = "The steps of the RAG flow"
+
+[[concepts]]
+id = "c.semantic-retrieval"
+name = "Semantic retrieval with a vector database"
+
+[[concepts]]
+id = "c.augmented-prompt"
+name = "Augmenting the prompt with retrieved documents"
+
+[[concepts]]
+id = "c.document-indexing"
+name = "Indexing the documents"
+
+[[concepts]]
+id = "c.modular-rag"
+name = "Building RAG from replaceable parts"
+
 [[units]]
 id = "u0"
 title = "Introduction"

@@ -2,6 +2,7 @@ id = "4.1-context-enrichment-lab"
 title = "Context enrichment of document chunks - hands-on lab"
 notes = "src/4.1-context-enrichment-lab.md"
 transcript = "transcripts/4.1-context-enrichment-lab.vtt"
+draft = true
 
 [video]
 youtube = "DfakCc7JhBw"

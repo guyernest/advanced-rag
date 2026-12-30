@@ -2,6 +2,7 @@ id = "2.2-embedding-lab-vocabulary"
 title = "Embedding for RAG hands-on lab - part 2 - vocabulary"
 notes = "src/2.2-embedding-lab-vocabulary.md"
 transcript = "transcripts/2.2-embedding-lab-vocabulary.vtt"
+draft = true
 
 [video]
 youtube = "AoDShfZSwNk"

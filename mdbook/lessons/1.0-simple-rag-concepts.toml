@@ -9,7 +9,12 @@ duration_s = 203
 
 [[segments]]
 id = "s1"
-title = "Part 1"
+title = "The basic RAG flow and its replaceable parts"
 start_s = 0
 end_s = 203
-summary = ""
+summary = "Once the documents are indexed, a basic RAG system retrieves the ones that match a question, adds them to a prompt and has an LLM generate the reply. The vector database and the LLMs are modular, so each can be changed as needs change."
+
+[[pause_points]]
+segment = "s1"
+at_s = 87
+concepts = ["c.augmented-prompt"]

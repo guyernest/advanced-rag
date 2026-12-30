@@ -2,6 +2,7 @@ id = "1.2-recall-precision-tradeoff"
 title = "Issues with RAG - Recall Percision Tradeoff"
 notes = "src/1.2-recall-precision-tradeoff.md"
 transcript = "transcripts/1.2-recall-precision-tradeoff.vtt"
+draft = true
 
 [video]
 youtube = "WV268AN7dzE"

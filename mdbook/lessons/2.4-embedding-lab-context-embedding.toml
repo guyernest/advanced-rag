@@ -2,6 +2,7 @@ id = "2.4-embedding-lab-context-embedding"
 title = "Embedding for RAG hands-on lab - part 4 - Context Embedding"
 notes = "src/2.4-embedding-lab-context-embedding.md"
 transcript = "transcripts/2.4-embedding-lab-context-embedding.vtt"
+draft = true
 
 [video]
 youtube = "z2FazSMRtWI"

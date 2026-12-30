@@ -2,6 +2,7 @@ id = "5.0-hybrid-search-introduction"
 title = "Introduction to Hybrid Search in RAG systems"
 notes = "src/5.0-hybrid-search-introduction.md"
 transcript = "transcripts/5.0-hybrid-search-introduction.vtt"
+draft = true
 
 [video]
 youtube = "UeYDMoYT7nI"

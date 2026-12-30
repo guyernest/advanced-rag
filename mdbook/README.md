@@ -5,10 +5,10 @@ an [mdBook](https://rust-lang.github.io/mdBook/) with one chapter per video
 lesson, the transcript of each video, and a description of each lesson that a
 teaching app can follow.
 
-**Status: structure only.** The 21 lessons, their order, their videos and their
-transcripts are here. The chapters are headings without text yet, and there are
-no questions or flash cards. The lesson notes, questions and cards will be added
-here.
+**Status: two lessons written.** The 21 lessons, their order, their videos and
+their transcripts are here. Lessons 0.0 and 1.0 have notes, questions and flash
+cards. The other 19 are drafts: their chapters are headings without text yet, and
+they have no questions or cards.
 
 ## What is here
 
@@ -18,6 +18,7 @@ here.
 - `course.toml`: the course, its units and the order of the lessons.
 - `lessons/`: one file per lesson, with its YouTube video, its length and a
   proposed split of the video into parts of about three minutes.
+- `bank/`: the questions and flash cards, one file per written lesson.
 - `sources/`: the inputs the structure was generated from, namely the lesson list
   (`lessons.toml`) and the transcripts as they were supplied.
 
