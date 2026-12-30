@@ -2,6 +2,7 @@ id = "2.0-embedding-introduction"
 title = "Introduction to Text Embedding for RAG system"
 notes = "src/2.0-embedding-introduction.md"
 transcript = "transcripts/2.0-embedding-introduction.vtt"
+draft = true
 
 [video]
 youtube = "ilNstI5lp48"

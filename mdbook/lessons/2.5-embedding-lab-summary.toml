@@ -2,6 +2,7 @@ id = "2.5-embedding-lab-summary"
 title = "Embedding for RAG hands-on lab - part 5 - Summary"
 notes = "src/2.5-embedding-lab-summary.md"
 transcript = "transcripts/2.5-embedding-lab-summary.vtt"
+draft = true
 
 [video]
 youtube = "GDrNdVqzUNE"

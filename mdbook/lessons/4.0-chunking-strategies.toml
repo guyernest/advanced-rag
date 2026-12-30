@@ -2,6 +2,7 @@ id = "4.0-chunking-strategies"
 title = "Document chunking strategies"
 notes = "src/4.0-chunking-strategies.md"
 transcript = "transcripts/4.0-chunking-strategies.vtt"
+draft = true
 
 [video]
 youtube = "wyoM9dBtZE8"

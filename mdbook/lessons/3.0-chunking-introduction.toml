@@ -2,6 +2,7 @@ id = "3.0-chunking-introduction"
 title = "Introduction to document chunking in RAG systems"
 notes = "src/3.0-chunking-introduction.md"
 transcript = "transcripts/3.0-chunking-introduction.vtt"
+draft = true
 
 [video]
 youtube = "UMi2W5I0n7A"

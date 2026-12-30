@@ -2,6 +2,7 @@ id = "2.3-embedding-lab-sentence-embedding"
 title = "Embedding for RAG hands-on lab - part 3 - sentence embedding"
 notes = "src/2.3-embedding-lab-sentence-embedding.md"
 transcript = "transcripts/2.3-embedding-lab-sentence-embedding.vtt"
+draft = true
 
 [video]
 youtube = "Fd103OlWRbI"

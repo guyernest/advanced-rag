@@ -9,14 +9,24 @@ duration_s = 367
 
 [[segments]]
 id = "s1"
-title = "Part 1"
+title = "Why RAG stalls in production, and when to use it"
 start_s = 0
-end_s = 183
-summary = ""
+end_s = 195
+summary = "Enterprises struggle to take AI from demo to production, because people lack experience and the tools are immature. RAG fits applications that need a lot of internal knowledge; prompt engineering or fine-tuning fits other cases."
 
 [[segments]]
 id = "s2"
-title = "Part 2"
-start_s = 183
+title = "A simple RAG system and its modular design"
+start_s = 195
 end_s = 367
-summary = ""
+summary = "A simple RAG system retrieves documents for a query, ranks and selects them, and generates a reply from them. Its parts should be easy to replace, because the best model or database changes quickly."
+
+[[pause_points]]
+segment = "s1"
+at_s = 124
+concepts = ["c.rag-in-production"]
+
+[[pause_points]]
+segment = "s2"
+at_s = 250
+concepts = ["c.rag-flow"]
